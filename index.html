@@ -41,6 +41,8 @@ h2{font-size:clamp(44px,6.2vw,96px)}
 .ln>span{display:block}
 .media{position:relative;overflow:hidden;border-radius:22px;background:#221a17}
 .media img{width:100%;height:100%;object-fit:cover}
+.nsign{font-family:var(--script);font-weight:400;color:#3a2320;text-shadow:0 0 1px rgba(255,61,94,.15);transition:color .35s,text-shadow .35s}
+.nsign.lit{color:#ffe9ee;text-shadow:0 0 3px #fff,0 0 10px var(--neon),0 0 26px var(--neon),0 0 56px rgba(255,61,94,.5)}
 .neon{font-family:var(--script);color:#ffe9ee;text-shadow:0 0 3px #fff,0 0 10px var(--neon),0 0 24px var(--neon),0 0 48px rgba(255,61,94,.55)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -126,7 +128,7 @@ h2{font-size:clamp(44px,6.2vw,96px)}
   <div class="glow"></div>
   <canvas id="embers" aria-hidden="true"></canvas>
   <div class="stage3"><img class="logo" id="heroLogo" src="img/logo.webp" alt="Logo von Amor's Kebab: ein Herz aus Dönerfleisch mit Flamme am Spieß, Est. 1992" width="760" height="736" fetchpriority="high"></div>
-  <p class="slogan neon">Liebe auf den ersten Biss</p>
+  <p class="slogan nsign" id="slogan">Liebe auf den ersten Biss</p>
   <h1><span class="ln"><span>Döner mit Liebe.</span></span></h1>
   <p class="lead">Frisch vom Spieß, mit Grillgemüse und hausgemachten Soßen. Direkt an der B1 in Heyrothsberge.</p>
   <div class="ctas"><a class="btn acc" href="#karte">Speisekarte ansehen</a><a class="btn" href="tel:+4915206768998">Anrufen</a></div>
@@ -241,37 +243,40 @@ h2{font-size:clamp(44px,6.2vw,96px)}
 
 <!-- ============ STEAK ============ -->
 <style>
-.steak{position:relative;min-height:86svh;display:flex;align-items:center;overflow:hidden;padding:clamp(64px,7vw,104px) 0}
-.steak .bg{position:absolute;top:-10%;bottom:-10%;right:0;left:42%;z-index:0}
-.steak .bg img{width:100%;height:100%;object-fit:cover}
-.steak::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,var(--bg) 0%,var(--bg) 42%,rgba(16,12,11,.55) 52%,rgba(16,12,11,0) 72%)}
-.steak .wrap{position:relative;z-index:2;width:100%}
-.steak .box{max-width:600px}
-.steak h2{font-size:clamp(54px,8vw,124px)}
-.steak .lead{font-size:18px;color:#e7dccf;margin:24px 0 30px;max-width:500px}
-.cd{display:flex;gap:28px;margin:0 0 30px;padding:22px 0;border-block:1px solid var(--line)}
-.cd div{min-width:64px}
-.cd b{display:block;font:800 clamp(44px,5vw,68px)/1 var(--disp);font-stretch:80%;font-variant-numeric:tabular-nums}
-.cd small{font-size:12px;font-weight:700;color:var(--mute)}
-.cdl{font-size:13px;font-weight:700;color:var(--acc2);margin:0 0 12px}
-.sprices{display:flex;flex-wrap:wrap;gap:12px 36px;margin-bottom:30px}
-.sprices div{font-size:14px;color:var(--mute)}
-.sprices b{display:block;font:800 30px/1 var(--disp);font-stretch:85%;color:var(--ink)}
-.steak .src{font-size:12.5px;color:#857669;margin-top:18px}
-@media(max-width:700px){.steak .bg{left:0}.steak::before{background:linear-gradient(180deg,rgba(16,12,11,.55),rgba(16,12,11,.92) 45%)}.cd{gap:16px;justify-content:space-between}.cd div{min-width:0}.steak{min-height:0}.steak .lead{font-size:16.5px;margin:18px 0 24px}.steak h2{font-size:54px}}
+.steak{padding:clamp(64px,7vw,104px) 0;background:var(--bg2)}
+.sk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,80px);align-items:center}
+.sk .media{aspect-ratio:4/4.4;border-radius:24px}
+.sk .media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(16,12,11,.5))}
+.sk .badge{position:absolute;left:16px;top:16px;z-index:2;font:800 13px/1 var(--disp);font-stretch:85%;letter-spacing:.06em;text-transform:uppercase;background:var(--acc);color:#fff;padding:9px 13px;border-radius:99px}
+.sk h2{font-size:clamp(72px,8.4vw,128px);line-height:1;text-transform:none;letter-spacing:0;margin:-.06em 0 0;padding-bottom:.08em}
+.sk .lead{font-size:17.5px;color:#e2d6c8;margin:18px 0 26px;max-width:480px}
+.skst{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:700;color:#e7dccf;padding:10px 16px;border:1px solid var(--line);border-radius:99px;background:rgba(243,234,223,.03)}
+.skst i{width:8px;height:8px;border-radius:50%;background:#6d625a;flex:none}
+.skst.on i{background:#57d26b;box-shadow:0 0 0 3px rgba(87,210,107,.18)}
+.skst b{font-variant-numeric:tabular-nums;color:var(--acc2);font-weight:800}
+.skp{list-style:none;margin:26px 0 30px;padding:0;max-width:480px}
+.skp li{display:flex;align-items:baseline;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.skp li:first-child{border-top:1px solid var(--line)}
+.skp span{font:800 20px/1.15 var(--disp);font-stretch:85%;text-transform:uppercase}
+.skp em{flex:1;border-bottom:1px dotted rgba(243,234,223,.22);transform:translateY(-5px)}
+.skp b{font:800 22px/1 var(--disp);font-stretch:85%}
+.sk .src{font-size:12.5px;color:#857669;margin:16px 0 0}
+@media(max-width:860px){.sk{grid-template-columns:1fr}.sk .media{aspect-ratio:16/11}}
+@media(max-width:760px){.sk h2{font-size:68px}.sk .lead{font-size:16px;margin:12px 0 20px}.skst{font-size:13px}.skp{margin:22px 0 24px}.skp span{font-size:17px}.skp b{font-size:19px}.sk .btn{width:100%}}
 </style>
 <section class="steak" id="steak">
-  <div class="bg"><img src="img/steak.jpg" alt="" loading="lazy"></div>
-  <div class="wrap"><div class="box">
-    <p class="eyebrow">Jede Woche nur 72 Stunden</p>
-    <h2><span class="ln"><span>Steak-Döner</span></span><span class="ln"><span>Mi – Fr</span></span></h2>
-    <p class="lead">Ab jedem Mittwoch gibt es unseren Spezial-Döner mit Steakfleisch, drei Tage lang. Wer zu spät kommt, wartet bis nächste Woche.</p>
-    <p class="cdl" id="cdl">Nächster Steak-Döner in</p>
-    <div class="cd" id="cd"><div><b>0</b><small>Tage</small></div><div><b>00</b><small>Stunden</small></div><div><b>00</b><small>Minuten</small></div><div><b>00</b><small>Sekunden</small></div></div>
-    <div class="sprices"><div><b>10 €</b>Steak-Döner</div><div><b>13 €</b>Dönerteller mit Steakfleisch</div></div>
-    <a class="btn acc" href="tel:+4915206768998">Jetzt vorbestellen</a>
-    <p class="src">Preise nach Angaben von Gästen. Aktuelles auf Instagram unter @amors.kebab.</p>
-  </div></div>
+  <div class="wrap sk">
+    <figure class="media rv" style="margin:0"><img src="img/steak.jpg" alt="Steak-Döner von Amor's Kebab" loading="lazy"><span class="badge">Nur Mi – Fr</span></figure>
+    <div>
+      <p class="eyebrow">Jede Woche nur 72 Stunden</p>
+      <h2 class="nsign" id="skSign">Steak-Döner</h2>
+      <p class="lead">Mittwoch bis Freitag gibt es Steakfleisch statt Dönerfleisch. Danach ist Schluss bis zur nächsten Woche.</p>
+      <p class="skst" id="skst"><i></i><span id="cdl">Wieder da in</span> <b id="cdt">–</b></p>
+      <ul class="skp"><li><span>Steak-Döner</span><em></em><b>10 €</b></li><li><span>Dönerteller mit Steak</span><em></em><b>13 €</b></li></ul>
+      <a class="btn acc" href="tel:+4915206768998">Jetzt vorbestellen</a>
+      <p class="src">Preise nach Angaben von Gästen. Aktuelles auf Instagram unter @amors.kebab.</p>
+    </div>
+  </div>
 </section>
 
 <!-- ============ CATERING ============ -->
@@ -332,11 +337,16 @@ h2{font-size:clamp(44px,6.2vw,96px)}
 .story .lead{font-size:18px;color:#e2d6c8;margin:26px 0 0}
 .quote{margin:36px 0 0;padding-left:22px;border-left:2px solid var(--acc);font:700 clamp(22px,2.2vw,30px)/1.25 var(--disp);font-stretch:88%;text-transform:uppercase}
 .quote cite{display:block;margin-top:12px;font:600 13px/1.4 var(--body);text-transform:none;color:var(--mute);font-style:normal}
-.tl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px;margin-top:clamp(36px,5vw,64px);border-top:1px solid var(--line);padding-top:30px}
-.tl b{display:block;font:800 26px/1 var(--disp);font-stretch:85%;color:var(--acc2);margin-bottom:10px}
-.tl p{margin:0;font-size:14.5px;color:var(--mute)}
+.tl{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:clamp(40px,5vw,72px);padding-top:34px}
+.tl::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,var(--acc),rgba(224,96,47,.15))}
+.tl>div{position:relative}
+.tl>div::before{content:"";position:absolute;left:0;top:-39px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid var(--acc)}
+.tl>div:last-child::before{background:var(--acc);box-shadow:0 0 0 5px rgba(224,96,47,.2)}
+.tl b{display:block;font:800 30px/1 var(--disp);font-stretch:80%;color:var(--ink);margin-bottom:10px}
+.tl p{margin:0;font-size:14.5px;color:var(--mute);max-width:260px}
 @media(max-width:900px){.story .grid{grid-template-columns:1fr}.tl{grid-template-columns:1fr 1fr}}
-@media(max-width:760px){.compare .tg{top:12px;font-size:12px;padding:6px 11px}.compare .tg[style*=left]{left:12px!important}.compare .tg[style*=right]{right:12px!important}.compare .handle::after{width:40px;height:40px}.story .lead{font-size:16.5px}.tl{gap:20px 16px}.tl b{font-size:22px}.tl p{font-size:13.5px}}
+@media(max-width:760px){.tl{grid-template-columns:1fr;gap:26px;padding:0 0 0 30px}.tl::before{left:5px;right:auto;top:8px;bottom:8px;width:1px;height:auto;background:linear-gradient(180deg,var(--acc),rgba(224,96,47,.15))}.tl>div::before{left:-30px;top:4px}.tl>div{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:baseline}.tl b{margin:0;font-size:24px}.tl p{font-size:14.5px}}
+@media(max-width:760px){.compare .tg{top:12px;font-size:12px;padding:6px 11px}.compare .tg[style*=left]{left:12px!important}.compare .tg[style*=right]{right:12px!important}.compare .handle::after{width:40px;height:40px}.story .lead{font-size:16.5px}}
 </style>
 <section class="story" id="uns">
   <div class="wrap">
@@ -356,11 +366,10 @@ h2{font-size:clamp(44px,6.2vw,96px)}
       </div>
     </div>
     <div class="tl">
-      <div><b>Seit 1992</b><p>„Das Original seit 1992“ steht auf dem roten Imbisswagen, und auch das Logo trägt die Jahreszahl.</p></div>
-      <div><b>2022</b><p>An der Kreuzung an der B1 steht der Imbisswagen „Orient Imbiss“.</p></div>
-      <div><b>2025</b><p>Auf dem Gelände des früheren Heyrothsberger Hofs entsteht ein festes Restaurant.</p></div>
-      <div><b>22.06.2026</b><p>Amor's Kebab eröffnet an der Königsborner Straße 1.</p></div>
-      <div><b>Heute</b><p>4,9 Sterne aus rund 360 Google-Bewertungen.</p></div>
+      <div><b>1992</b><p>„Das Original seit 1992“ steht auf dem roten Imbisswagen.</p></div>
+      <div><b>2022</b><p>Der „Orient Imbiss“ steht an der Kreuzung an der B1.</p></div>
+      <div><b>2025</b><p>Auf dem früheren Heyrothsberger Hof entsteht das Restaurant.</p></div>
+      <div><b>2026</b><p>Am 22. Juni eröffnet Amor's Kebab an der Königsborner Str. 1.</p></div>
     </div>
   </div>
 </section>
@@ -461,6 +470,7 @@ h2{font-size:clamp(44px,6.2vw,96px)}
 .hours td{padding:10px 0;border-bottom:1px solid var(--line)}
 .hours td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .hours tr.today td{color:var(--acc2);font-weight:700}
+.osign{font-size:clamp(48px,5vw,68px);line-height:1;margin:6px 0 14px}
 .visit .seo{font-size:14.5px;color:var(--mute);margin:0 0 22px;max-width:560px;line-height:1.6}
 .vf{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 30px;padding:0;list-style:none}
 .vf li{font-size:13.5px;font-weight:600;padding:8px 14px;border-radius:99px;border:1px solid var(--line);color:#e2d6c8}
@@ -485,9 +495,8 @@ h2{font-size:clamp(44px,6.2vw,96px)}
       <h2><span class="ln"><span>Direkt an</span></span><span class="ln"><span>der B1</span></span></h2>
       <p class="addr">Königsborner Str. 1<br>39175 Biederitz</p>
       <p class="sub">Ortsteil Heyrothsberge · Vorbestellen: <a href="tel:+4915206768998" style="white-space:nowrap">01520 6768998</a></p>
+      <p class="osign nsign" id="osign">Geöffnet</p>
       <table class="hours" id="hours" aria-label="Öffnungszeiten"></table>
-      <p class="seo">Amor's Kebab liegt im Ortsteil Heyrothsberge der Gemeinde Biederitz, direkt an der B1 zwischen Magdeburg und Burg. Aus Magdeburg sind es nur wenige Minuten, und auch von der A2 ist es kein großer Umweg. Wer in Biederitz, Gerwisch, Königsborn oder Magdeburg-Ost einen frischen Döner sucht, findet bei uns Döner, Dürüm, Lahmacun, Pizza, Burger und Pasta, zum Mitnehmen oder vor Ort.</p>
-      <ul class="vf"><li>Kostenlose Parkplätze</li><li>Barrierefrei</li><li>Terrasse</li><li>Zum Mitnehmen</li><li>Kein Lieferdienst</li></ul>
       <div class="ctas">
         <a class="btn acc" href="https://www.google.com/maps/dir/?api=1&amp;destination=Amor%27s+Kebab+K%C3%B6nigsborner+Str.+1+39175+Biederitz" target="_blank" rel="noopener">Route planen</a>
         <a class="btn" href="https://www.instagram.com/amors.kebab/" target="_blank" rel="noopener">Instagram</a>
@@ -621,11 +630,14 @@ const REVIEWS=[
  ["Sep Ultura","sep","101964185404507726541","","Ich habe schon lange keine so gut gefüllte Tüte mehr bekommen. Sauber ist der Laden auch, insgesamt sehr zu empfehlen."]
 ];
 
+/* Neon: flackert an */
+function flick(el,cb){if(!el)return;if(RM){el.classList.add("lit");return}let n=0;const seq=[90,70,140,60,220,80,120];
+ (function step(){el.classList.toggle("lit");if(n<seq.length)setTimeout(step,seq[n++]);else{el.classList.add("lit");cb&&cb()}})()}
 /* Öffnungszeiten */
 const dow=(new Date().getDay()+6)%7;
 function st(){const d=new Date(),i=(d.getDay()+6)%7,h=d.getHours()+d.getMinutes()/60,[,o,c]=HOURS[i];return{open:h>=o&&h<c,o,c,i,before:h<o}}
 function paint(){const s=st(),p=$("#pill");p.classList.toggle("on",s.open);
- const t=s.open?`Geöffnet bis ${s.c} Uhr`:s.before?`Öffnet heute um ${s.o} Uhr`:`Morgen ab ${HOURS[(s.i+1)%7][1]} Uhr`;p.querySelector("span").textContent=t;const h=$("#hstat");h.classList.toggle("on",s.open);h.lastChild.textContent=s.open?`Jetzt geöffnet bis ${s.c} Uhr`:t;}
+ const t=s.open?`Geöffnet bis ${s.c} Uhr`:s.before?`Öffnet heute um ${s.o} Uhr`:`Morgen ab ${HOURS[(s.i+1)%7][1]} Uhr`;p.querySelector("span").textContent=t;const os=$("#osign");if(os){os.textContent=s.open?"Geöffnet":"Geschlossen";os.dataset.on=s.open?"1":""}const h=$("#hstat");h.classList.toggle("on",s.open);h.lastChild.textContent=s.open?`Jetzt geöffnet bis ${s.c} Uhr`:t;}
 paint();setInterval(paint,60000);
 $("#hours").innerHTML=HOURS.map((h,i)=>`<tr class="${i===dow?"today":""}"><td>${h[0]}${i===dow?" (heute)":""}</td><td>${h[1]}:00 – ${h[2]}:00 Uhr</td></tr>`).join("");
 
@@ -676,10 +688,10 @@ peek.style.transition="opacity .3s";
 /* Steak-Countdown */
 function win(t){const d=new Date(t),i=(d.getDay()+6)%7,w=new Date(d);w.setDate(d.getDate()-i+2);w.setHours(10,0,0,0);const f=new Date(w);f.setDate(w.getDate()+2);f.setHours(21,0,0,0);
  if(t>=w&&t<f)return{live:1,to:f};if(t<w)return{live:0,to:w};const n=new Date(w);n.setDate(n.getDate()+7);return{live:0,to:n}}
-const cb=$$("#cd b");
-function tick(){const t=new Date(),w=win(t),s=Math.max(0,Math.floor((w.to-t)/1e3));$("#cdl").textContent=w.live?"Heute gibt es Steak-Döner, nur noch":"Nächster Steak-Döner in";
- [Math.floor(s/86400),Math.floor(s%86400/3600),Math.floor(s%3600/60),s%60].forEach((v,i)=>{const x=i?String(v).padStart(2,"0"):String(v);if(cb[i].textContent!==x)cb[i].textContent=x})}
-tick();setInterval(tick,1000);
+function tick(){const t=new Date(),w=win(t),m=Math.max(0,Math.floor((w.to-t)/6e4)),d=Math.floor(m/1440),h=Math.floor(m%1440/60),mi=m%60;
+ $("#skst").classList.toggle("on",!!w.live);$("#cdl").textContent=w.live?"Heute erhältlich, noch":"Wieder da in";
+ $("#cdt").textContent=(d?d+" T ":"")+h+" Std "+String(mi).padStart(2,"0")+" Min"}
+tick();setInterval(tick,15000);
 
 /* Vorher-Nachher */
 const cmp=$("#cmp");$("#cmpr").addEventListener("input",e=>cmp.style.setProperty("--x",e.target.value+"%"));
@@ -725,7 +737,7 @@ function menu(o){sh.classList.toggle("open",o);bg.setAttribute("aria-expanded",o
 bg.onclick=()=>menu(!sh.classList.contains("open"));$$("#sheet a").forEach(a=>a.addEventListener("click",()=>menu(false)));
 
 /* Bewegung */
-if(!window.gsap||RM){$$(".intro .big").forEach(b=>b.style.color="var(--ink)");$("#sign").classList.add("lit");}
+if(!window.gsap||RM){$$(".intro .big").forEach(b=>b.style.color="var(--ink)");$("#sign").classList.add("lit");["#slogan","#skSign"].forEach(q=>$(q).classList.add("lit"));if($("#osign").dataset.on)$("#osign").classList.add("lit");}
 else{
  gsap.registerPlugin(ScrollTrigger);
  if(window.Lenis){lenis=new Lenis({lerp:.1});lenis.on("scroll",ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1e3));gsap.ticker.lagSmoothing(0);
@@ -735,7 +747,7 @@ else{
  const h=gsap.timeline({delay:.15});
  h.from("#heroLogo",{scale:.6,opacity:0,y:30,duration:1.6,ease:"expo.out"},0).from(".hero .glow",{opacity:0,duration:2},0)
   .from(".hero h1 .ln>span",{yPercent:110,duration:1.2,ease:"power4.out",stagger:.1},.2)
-  .from(".hero .slogan",{opacity:0,duration:.06,repeat:6,yoyo:true},.9)
+  .add(()=>flick($("#slogan")),.9)
   .from(".hero .lead,.hero .ctas",{y:24,opacity:0,duration:1,ease:"power3.out",stagger:.08},.6);
  gsap.to(".hero .stage3",{yPercent:-18,opacity:.2,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}});
  // Überschriften
@@ -750,8 +762,6 @@ else{
  gsap.from(".pillars>div",{y:30,opacity:0,duration:1,stagger:.1,ease:"power3.out",scrollTrigger:{trigger:".pillars",start:"top 85%"}});
  gsap.from(".sd",{y:40,opacity:0,duration:1,ease:"power3.out",stagger:.06,scrollTrigger:{trigger:"#sgrid",start:"top 85%"}});
  // Steak
- gsap.fromTo(".steak .bg",{yPercent:-6},{yPercent:6,ease:"none",scrollTrigger:{trigger:".steak",start:"top bottom",end:"bottom top",scrub:true}});
- gsap.from(".cd div",{y:20,opacity:0,stagger:.08,duration:.8,ease:"power3.out",scrollTrigger:{trigger:".cd",start:"top 85%"}});
  // Catering
  gsap.from(".offer li",{y:16,opacity:0,stagger:.05,duration:.7,ease:"power3.out",scrollTrigger:{trigger:".offer",start:"top 88%"}});
  // Vorher-Nachher: einmal anstoßen
@@ -760,6 +770,8 @@ else{
  // Bewertungen
  gsap.from(".mqw",{opacity:0,y:40,duration:1.1,ease:"power3.out",scrollTrigger:{trigger:".mqw",start:"top 88%"}});
  // Leuchtschild
+ ScrollTrigger.create({trigger:"#skSign",start:"top 85%",onEnter:()=>flick($("#skSign")),onLeaveBack:()=>$("#skSign").classList.remove("lit")});
+ ScrollTrigger.create({trigger:"#osign",start:"top 88%",onEnter:()=>{const o=$("#osign");if(o.dataset.on)flick(o)},onLeaveBack:()=>$("#osign").classList.remove("lit")});
  ScrollTrigger.create({trigger:"#sign",start:"top 85%",onEnter:()=>{const s=$("#sign");let n=0;const f=setInterval(()=>{s.classList.toggle("lit");if(++n>5){clearInterval(f);s.classList.add("lit")}},120)},onLeaveBack:()=>$("#sign").classList.remove("lit")});
  addEventListener("load",()=>ScrollTrigger.refresh());
 }
