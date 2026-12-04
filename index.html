@@ -47,7 +47,7 @@ h2{font-size:clamp(44px,6.2vw,96px)}
 .nav.solid{background:rgba(16,12,11,.78);backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2);border-color:var(--line)}
 .nav .wrap{display:flex;align-items:center;gap:28px;height:78px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto}
-.brand svg{width:42px;height:42px;flex:none}
+.brand img{width:50px;height:auto;flex:none}
 .brand b{font:800 21px/1 var(--disp);font-stretch:80%;text-transform:uppercase;white-space:nowrap;letter-spacing:.02em}
 .nav ul{display:flex;gap:30px;list-style:none;margin:0;padding:0}
 .nav ul a{text-decoration:none;font-size:14.5px;font-weight:600;color:#e7dccf;white-space:nowrap;transition:color .25s}
@@ -69,7 +69,7 @@ h2{font-size:clamp(44px,6.2vw,96px)}
 </style>
 <header class="nav" id="nav">
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="Amor's Kebab, zum Seitenanfang"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#mark"/></svg><b>Amor's Kebab</b></a>
+    <a class="brand" href="#top" aria-label="Amor's Kebab, zum Seitenanfang"><img src="img/logo-sm.webp" alt="" width="48" height="46"><b>Amor's Kebab</b></a>
     <ul>
       <li><a href="#gerichte">Gerichte</a></li>
       <li><a href="#karte">Speisekarte</a></li>
@@ -92,32 +92,28 @@ h2{font-size:clamp(44px,6.2vw,96px)}
   <symbol id="mark" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#241713" stroke="#e7c9a2" stroke-width="1.6"/><path d="M32 52C20.5 43.5 14 38 14 29.5 14 23.5 18.6 19.8 23.6 19.8c3.7 0 6.6 2.3 8.4 5.2 1.8-2.9 4.7-5.2 8.4-5.2 5 0 9.6 3.7 9.6 9.7C50 38 43.5 43.5 32 52Z" fill="url(#mg)"/><path d="M18 30h28M20 36h24M24 42h16" stroke="#7a2913" stroke-width="1.8" stroke-linecap="round" opacity=".7"/><path d="M32 19c-4.6-4.4-1.2-8.2-2-12.6 4.6 2.6 8.2 7.2 5.4 11.6 1.8-1.6 2.6-3.4 2.8-5.2 2.6 3.8.2 7.6-2.6 8.2Z" fill="#f29a4a"/><path d="M11 54 53 12" stroke="#e7c9a2" stroke-width="2" stroke-linecap="round"/></symbol>
 </defs></svg>
 
-<!-- ============ HERO: Flammenherz ============ -->
+<!-- ============ HERO: Logo ============ -->
 <style>
-.hero{position:relative;min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;overflow:hidden;background:radial-gradient(60% 70% at 72% 55%,#1c100b 0%,var(--bg) 70%)}
-.hero .copy{position:relative;z-index:2;padding:110px 0 60px max(4.5vw,20px);max-width:720px}
-.hero .slogan{font-size:clamp(28px,3vw,42px);display:inline-block;transform:rotate(-3deg);transform-origin:left;margin:0 0 4px}
-.hero h1{font-size:clamp(62px,8.2vw,136px);line-height:.88}
-.hero p.lead{max-width:440px;margin:22px 0 28px;font-size:clamp(16.5px,1.3vw,19px);color:#e2d6c8}
-.hero .ctas{display:flex;flex-wrap:wrap;gap:12px}
-.fire{position:relative;height:100svh;min-height:560px}
-.fire canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:pointer}
-.fire .sub{position:absolute;left:50%;bottom:9%;transform:translateX(-50%);font-size:13px;font-weight:700;color:var(--mute);white-space:nowrap;pointer-events:none}
-@media(max-width:900px){
- .hero{grid-template-columns:1fr;align-content:start}
- .fire{order:-1;height:54svh;min-height:340px;margin-top:70px}
- .hero .copy{padding:0 max(4.5vw,20px) 48px}
- .fire .sub{display:none}
-}
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:100px max(4.5vw,20px) 56px;overflow:hidden;background:var(--bg)}
+.hero .glow{position:absolute;left:50%;top:44%;width:min(90vw,1000px);aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(232,98,40,.30),rgba(232,98,40,.10) 45%,transparent 72%);pointer-events:none;animation:glow 4s ease-in-out infinite alternate}
+@keyframes glow{to{opacity:.7;transform:translate(-50%,-50%) scale(1.06)}}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .stage3{position:relative;z-index:2;perspective:900px}
+.hero .logo{display:block;width:min(44vh,400px,74vw);height:auto;filter:drop-shadow(0 30px 60px rgba(0,0,0,.6)) drop-shadow(0 0 40px rgba(232,98,40,.25));will-change:transform;transform-style:preserve-3d}
+.hero .slogan{position:relative;z-index:2;font-size:clamp(30px,3.4vw,48px);margin:clamp(14px,2.4vh,26px) 0 0}
+.hero h1{position:relative;z-index:2;font-size:clamp(44px,6vw,92px);line-height:.92;margin-top:6px}
+.hero p.lead{position:relative;z-index:2;max-width:520px;margin:16px auto 26px;font-size:clamp(16.5px,1.3vw,19px);color:#e2d6c8}
+.hero .ctas{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+@media(max-height:760px) and (min-width:900px){.hero .logo{width:min(38vh,330px)}.hero h1{font-size:clamp(40px,5vw,72px)}}
 </style>
 <section class="hero" id="top">
-  <div class="copy">
-    <p class="slogan neon">Liebe auf den ersten Biss</p>
-    <h1><span class="ln"><span>Döner</span></span><span class="ln"><span>mit Liebe.</span></span></h1>
-    <p class="lead">Frisch vom Spieß, mit Grillgemüse und hausgemachten Soßen. Direkt an der B1 in Heyrothsberge.</p>
-    <div class="ctas"><a class="btn acc" href="#karte">Speisekarte ansehen</a><a class="btn" href="#besuch">Anfahrt</a></div>
-  </div>
-  <div class="fire"><canvas id="heart" aria-label="Ein Herz aus Flammen, das langsam schlägt" role="img"></canvas><p class="sub">Klick für Funken</p></div>
+  <div class="glow"></div>
+  <canvas id="embers" aria-hidden="true"></canvas>
+  <div class="stage3"><img class="logo" id="heroLogo" src="img/logo.webp" alt="Logo von Amor's Kebab: ein Herz aus Dönerfleisch mit Flamme am Spieß, Est. 1992" width="760" height="736" fetchpriority="high"></div>
+  <p class="slogan neon">Liebe auf den ersten Biss</p>
+  <h1><span class="ln"><span>Döner mit Liebe.</span></span></h1>
+  <p class="lead">Frisch vom Spieß, mit Grillgemüse und hausgemachten Soßen. Direkt an der B1 in Heyrothsberge.</p>
+  <div class="ctas"><a class="btn acc" href="#karte">Speisekarte ansehen</a><a class="btn" href="#besuch">Anfahrt</a></div>
 </section>
 
 <!-- ============ INTRO ============ -->
@@ -423,6 +419,7 @@ h2{font-size:clamp(44px,6.2vw,96px)}
 .foot .row a{color:var(--mute)}
 </style>
 <footer class="foot">
+  <img src="img/logo-sm.webp" alt="" width="96" style="display:block;margin:0 auto 18px;width:96px;height:auto">
   <p class="sign" id="sign">Amor's Kebab</p>
   <div class="wrap row">
     <span>Amor's Kebab · Königsborner Str. 1 · 39175 Biederitz OT Heyrothsberge</span>
@@ -527,82 +524,25 @@ $("#hours").innerHTML=HOURS.map((h,i)=>`<tr class="${i===dow?"today":""}"><td>${
 /* ---------- Signature-Raster ---------- */
 $("#sgrid").innerHTML=DISHES.slice(0,8).map(d=>`<article class="sd"><div class="media"><img src="img/${d[0]}.jpg" alt="${esc(d[1])}" loading="lazy"></div><div class="meta"><h3>${esc(d[1])}</h3><span class="pr">${esc(d[2])}</span></div><p>${esc(d[3])}</p></article>`).join("");
 
-/* ---------- Flammenherz (WebGL) ---------- */
-const FH={intro:0,burst:0};
+/* ---------- Startbereich: Logo schwebt, Funken steigen ---------- */
 (function(){
- const cv=$("#heart"),box=cv.parentNode;const gl=cv.getContext("webgl",{premultipliedAlpha:false,antialias:false,alpha:true});
- if(!gl)return;
- const VS="attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}";
- const FS=`precision highp float;
-uniform vec2 uRes,uM;uniform float uT,uIn,uBurst,uHover;
-float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
-float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
-float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p=p*2.07+vec2(3.1,1.7);a*=.5;}return v;}
-float dot2(vec2 v){return dot(v,v);}
-float sdHeart(vec2 p){p.x=abs(p.x);if(p.y+p.x>1.)return sqrt(dot2(p-vec2(.25,.75)))-sqrt(2.)/4.;return sqrt(min(dot2(p-vec2(0.,1.)),dot2(p-.5*max(p.x+p.y,0.))))*sign(p.x-p.y);}
-vec3 ramp(float t){t=clamp(t,0.,1.);vec3 c=mix(vec3(0.),vec3(.55,.06,.02),smoothstep(0.,.3,t));c=mix(c,vec3(1.,.38,.06),smoothstep(.25,.6,t));c=mix(c,vec3(1.,.78,.35),smoothstep(.55,.85,t));c=mix(c,vec3(1.,.96,.85),smoothstep(.85,1.,t));return c;}
-void main(){
- vec2 uv=(gl_FragCoord.xy-.5*uRes)/uRes.y;
- float beatT=fract(uT/1.25);float beat=exp(-beatT*9.)+.55*exp(-max(beatT-.18,0.)*12.)*step(.18,beatT);
- float sc=.36*(1.+.03*beat);
- vec2 p=uv/sc+vec2(0.,.52);
- float wind=(uM.x-.5)*uHover;
- float lean=max(p.y,0.);
- vec2 q=p;q.x-=wind*lean*.35;
- float t=uT*1.35;
- float n1=fbm(vec2(q.x*3.2,q.y*2.4-t));
- float n2=fbm(vec2(q.x*7.,q.y*5.-t*1.7)+3.);
- float L=.4+.12*beat+.25*uBurst;
- vec2 s=q-vec2((n2-.5)*.08,max(n1-.28,0.)*L*1.6);
- float d0=sdHeart(p);
- float d=min(sdHeart(s),d0+.01);
- float md=length(uv-((uM-.5)*vec2(uRes.x/uRes.y,1.)));
- float flare=uHover*exp(-md*md*14.);
- float n3=fbm(vec2(q.x*11.,q.y*6.-t*2.4)+7.);
- float fl=1.-max(d,0.)*(5.5-2.*flare)-(1.-n3)*.85;
- fl*=smoothstep(-.09,0.,d);
- float tongue=pow(clamp(fl,0.,1.),1.6)*1.5*(1.+.4*flare);
- float core=exp(-abs(d0)*70.)*(.6+.5*n3);
- float inside=smoothstep(.02,-.25,d0);
- float T=tongue*(.75+.25*beat)+core*.45;
- T*=uIn;
- vec3 col=ramp(T);
- col+=vec3(.3,.05,.02)*inside*(.12+.12*n1)*uIn;
- col+=vec3(1.,.3,.05)*exp(-max(d0,0.)*3.)*.10*uIn*(1.+beat);
- float a=clamp(max(max(col.r,col.g),col.b)*1.4,0.,1.);
- gl_FragColor=vec4(col,a);
-}`;
- function sh(t,src){const s=gl.createShader(t);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)){console.warn(gl.getShaderInfoLog(s));return null}return s}
- const pr=gl.createProgram(),v=sh(gl.VERTEX_SHADER,VS),f=sh(gl.FRAGMENT_SHADER,FS);if(!v||!f)return;
- gl.attachShader(pr,v);gl.attachShader(pr,f);gl.linkProgram(pr);gl.useProgram(pr);
- gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
- const loc=gl.getAttribLocation(pr,"p");gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
- gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
- const U=k=>gl.getUniformLocation(pr,k);
- // Funken (2D, darübergelegt)
- const sp=document.createElement("canvas");sp.style.cssText="position:absolute;inset:0;width:100%;height:100%;pointer-events:none";box.appendChild(sp);const sx=sp.getContext("2d");
- let W=0,H=0;const parts=[];
- function size(){const dpr=Math.min(devicePixelRatio||1,1.5);W=box.clientWidth;H=box.clientHeight;cv.width=W*dpr;cv.height=H*dpr;gl.viewport(0,0,cv.width,cv.height);gl.uniform2f(U("uRes"),cv.width,cv.height);sp.width=W;sp.height=H}
- size();addEventListener("resize",size);
- let mx=.5,my=.5,tmx=.5,hov=0,thov=0;
- box.addEventListener("pointermove",e=>{const r=box.getBoundingClientRect();tmx=(e.clientX-r.left)/r.width;my=1-(e.clientY-r.top)/r.height;thov=1});
- box.addEventListener("pointerleave",()=>{thov=0;tmx=.5});
- function spark(n,burst){const sc=.36*H;for(let i=0;i<n;i++){const a=(Math.random()*.9-.45)*Math.PI*(burst?2:1)+(burst?0:0);const hx=16*Math.pow(Math.sin(a),3),hy=13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a);
-  const xp=hx/16*.62,yp=(hy+17)/29;parts.push({x:W/2+xp*sc,y:H/2-(yp-.52)*sc-sc*.05,vx:(Math.random()-.5)*(burst?5:.6),vy:-(burst?2+Math.random()*5:.6+Math.random()*1.4),l:1,s:.8+Math.random()*1.8})}}
- box.addEventListener("click",()=>{spark(70,true);if(window.gsap)gsap.fromTo(FH,{burst:1},{burst:0,duration:1.6,ease:"power2.out"})});
- let on=true;new IntersectionObserver(e=>{on=e[0].isIntersecting}).observe(box);
+ const hero=$(".hero"),logo=$("#heroLogo"),cv=$("#embers"),cx=cv.getContext("2d");let W,H;const P=[];
+ function size(){const d=Math.min(devicePixelRatio||1,2);W=hero.clientWidth;H=hero.clientHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0)}size();addEventListener("resize",size);
+ let tx=0,ty=0,rx=0,ry=0,on=true;
+ hero.addEventListener("pointermove",e=>{const r=hero.getBoundingClientRect();tx=((e.clientX-r.left)/r.width-.5);ty=((e.clientY-r.top)/r.height-.5)});
+ hero.addEventListener("pointerleave",()=>{tx=ty=0});
+ new IntersectionObserver(e=>{on=e[0].isIntersecting}).observe(hero);
  const t0=performance.now();
- function frame(now){requestAnimationFrame(frame);if(!on)return;
-  const t=(now-t0)/1000;mx+=(tmx-mx)*.05;hov+=(thov-hov)*.05;if(RM)FH.intro=1;
-  gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
-  gl.uniform1f(U("uT"),t);gl.uniform1f(U("uIn"),FH.intro);gl.uniform1f(U("uBurst"),FH.burst);gl.uniform1f(U("uHover"),hov);gl.uniform2f(U("uM"),mx,my);
-  gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
-  if(!RM&&FH.intro>.5&&Math.random()<.5)spark(1,false);
-  sx.clearRect(0,0,W,H);sx.globalCompositeOperation="lighter";
-  for(let i=parts.length-1;i>=0;i--){const q=parts[i];q.vx+=((mx-.5)*hov*.08)+(Math.random()-.5)*.08;q.vy-=.012;q.x+=q.vx;q.y+=q.vy;q.vx*=.985;q.l-=.008;if(q.l<=0){parts.splice(i,1);continue}
-   sx.fillStyle=`rgba(255,${150+q.l*90|0},${60*q.l|0},${q.l})`;sx.shadowColor="#ff8a2a";sx.shadowBlur=8;sx.beginPath();sx.arc(q.x,q.y,q.s*q.l+.3,0,7);sx.fill()}
+ function f(now){requestAnimationFrame(f);if(!on||RM)return;const t=(now-t0)/1000;
+  rx+=(tx-rx)*.06;ry+=(ty-ry)*.06;
+  logo.style.transform=`translateY(${Math.sin(t*1.1)*6}px) rotateY(${rx*16}deg) rotateX(${-ry*12}deg)`;
+  const lr=logo.getBoundingClientRect(),hr=hero.getBoundingClientRect();const cxp=lr.left-hr.left+lr.width/2,cyp=lr.top-hr.top+lr.height*.18;
+  if(P.length<70&&Math.random()<.55)P.push({x:cxp+(Math.random()-.5)*lr.width*.5,y:cyp+lr.height*(.05+Math.random()*.5),vx:(Math.random()-.5)*.4,vy:-.5-Math.random()*1.1,l:1,s:.7+Math.random()*1.7,w:Math.random()*6});
+  cx.clearRect(0,0,W,H);cx.globalCompositeOperation="lighter";
+  for(let i=P.length-1;i>=0;i--){const p=P[i];p.x+=p.vx+Math.sin(t*2+p.w)*.35+rx*.8;p.y+=p.vy;p.l-=.0055;if(p.l<=0){P.splice(i,1);continue}
+   const a=Math.min(1,p.l*1.4);cx.fillStyle=`rgba(255,${140+p.l*100|0},${50*p.l|0},${a})`;cx.shadowColor="#ff7a20";cx.shadowBlur=10;cx.beginPath();cx.arc(p.x,p.y,p.s*(.4+p.l*.6),0,7);cx.fill()}
  }
- requestAnimationFrame(frame);
+ requestAnimationFrame(f);
 })();
 
 
@@ -659,11 +599,11 @@ else{
   lenis.on("scroll",e=>{const n=$("#nav");n.classList.toggle("solid",e.scroll>30);n.classList.toggle("hide",e.direction===1&&e.scroll>innerHeight*.8&&!sh.classList.contains("open"))});}
  // Hero
  const h=gsap.timeline({delay:.15});
- h.to(FH,{intro:1,duration:2,ease:"power2.out"},.2)
+ h.from("#heroLogo",{scale:.6,opacity:0,y:30,duration:1.6,ease:"expo.out"},0).from(".hero .glow",{opacity:0,duration:2},0)
   .from(".hero h1 .ln>span",{yPercent:110,duration:1.2,ease:"power4.out",stagger:.1},.2)
-  .from(".hero .slogan",{opacity:0,duration:.06,repeat:6,yoyo:true},.7)
+  .from(".hero .slogan",{opacity:0,duration:.06,repeat:6,yoyo:true},.9)
   .from(".hero .lead,.hero .ctas",{y:24,opacity:0,duration:1,ease:"power3.out",stagger:.08},.6);
- gsap.to(".fire",{yPercent:12,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}});
+ gsap.to(".hero .stage3",{yPercent:-18,opacity:.2,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}});
  // Überschriften
  $$("h2").forEach(el=>gsap.from(el.querySelectorAll(".ln>span"),{yPercent:110,duration:1.1,ease:"power4.out",stagger:.08,scrollTrigger:{trigger:el,start:"top 88%"}}));
  // Haltungstext Wort für Wort
