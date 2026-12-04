@@ -341,44 +341,36 @@ h2{font-size:clamp(44px,6.2vw,96px)}
 
 <!-- ============ REVIEWS ============ -->
 <style>
-.rev{padding:clamp(64px,7vw,104px) 0;background:var(--bg2);overflow:hidden}
-.rev .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:clamp(28px,3vw,44px)}
-.rev h2{font-size:clamp(40px,4.6vw,72px)}
-.gbox{display:flex;align-items:center;gap:16px;padding:14px 20px;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.02);text-decoration:none;transition:border-color .3s,background .3s}
-.gbox:hover{border-color:rgba(243,234,223,.3);background:rgba(255,255,255,.05)}
-.gbox b{font:800 44px/1 var(--disp);font-stretch:80%}
-.gbox .st{display:block;color:var(--acc2);letter-spacing:2px;font-size:15px}
-.gbox small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
-.gbox .ar{font-size:18px;color:var(--mute);margin-left:4px}
-.rtrack{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px max(4.5vw,20px) 8px;scroll-padding:0 max(4.5vw,20px);cursor:grab}
-.rtrack::-webkit-scrollbar{display:none}
-.rtrack.drag{cursor:grabbing;scroll-snap-type:none}
-.rc{flex:none;width:clamp(290px,29vw,420px);scroll-snap-align:start;display:flex;flex-direction:column;gap:16px;padding:26px 24px 22px;border-radius:20px;background:#201814;border:1px solid var(--line);transition:border-color .3s}
-.rc:hover{border-color:rgba(243,234,223,.24)}
-.rc .who{display:flex;align-items:center;gap:12px;text-decoration:none}
-.rc .av{width:46px;height:46px;border-radius:50%;object-fit:cover;flex:none;background:#3a2b25}
-.rc .who b{display:block;font-size:15.5px}
-.rc .who small{color:var(--mute);font-size:12.5px}
+.rev{padding:clamp(70px,8vw,120px) 0;background:#0d0a09;overflow:hidden}
+.rev .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:30px;margin-bottom:clamp(36px,4vw,60px)}
+.rev h2{font-size:clamp(46px,6.4vw,104px)}
+.score{display:flex;align-items:center;gap:22px}
+.score .big{font:800 clamp(90px,10vw,150px)/.8 var(--disp);font-stretch:78%}
+.score .st{display:block;color:var(--acc2);font-size:24px;letter-spacing:4px}
+.score small{display:block;color:var(--mute);font-size:16px;margin:6px 0 16px}
+.gbtn{display:inline-flex;align-items:center;gap:12px;min-height:54px;padding:0 24px;border-radius:999px;border:1px solid rgba(243,234,223,.5);color:var(--ink);text-decoration:none;font:700 16px var(--body);transition:background .3s,color .3s}
+.gbtn svg{width:22px;height:22px}
+.gbtn:hover{background:var(--ink);color:var(--bg)}
+.mqw{-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.mqr{display:flex;gap:28px;width:max-content;will-change:transform}
+.rc{flex:none;width:clamp(300px,34vw,560px);min-height:clamp(260px,22vw,330px);display:flex;flex-direction:column;justify-content:space-between;gap:28px;padding:clamp(26px,2.6vw,44px);border-radius:24px;background:#181312;border:1px solid var(--line);transition:border-color .3s}
+.rc:hover{border-color:rgba(243,234,223,.26)}
+.rc p{margin:0;font:500 clamp(18px,1.55vw,23px)/1.5 var(--body);color:#ece2d6;letter-spacing:-.005em}
+.rc .foot2{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.rc .who{display:flex;align-items:center;gap:14px;text-decoration:none;min-width:0}
+.rc .av{width:52px;height:52px;border-radius:50%;object-fit:cover;flex:none;background:#3a2b25}
+.rc .who b{display:block;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rc .who small{color:var(--mute);font-size:14px}
 .rc .who:hover b{color:var(--acc2)}
-.rc .st{color:var(--acc2);letter-spacing:2px;font-size:14px}
-.rc p{margin:0;font-size:16px;line-height:1.6;color:#eadfd2;flex:1}
-.rc .src{font-size:12.5px;color:var(--mute);text-decoration:none;display:inline-flex;gap:6px;align-items:center}
-.rc .src:hover{color:var(--ink)}
-.rnav{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:24px}
-.rnav .arrows{display:flex;gap:10px}
-.rnav button{width:50px;height:50px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--ink);font-size:18px;cursor:pointer;transition:background .3s,border-color .3s}
-.rnav button:hover{background:rgba(243,234,223,.08);border-color:rgba(243,234,223,.3)}
-.rbar{flex:1;max-width:260px;height:2px;background:var(--line);position:relative;border-radius:2px;overflow:hidden}
-.rbar i{position:absolute;left:0;top:0;bottom:0;width:20%;background:var(--acc);border-radius:2px}
-@media(max-width:640px){.rc{width:84vw}.rnav .btn{display:none}}
+.rc .st{color:var(--acc2);letter-spacing:3px;font-size:18px;white-space:nowrap}
+@media(max-width:640px){.rc{width:82vw}.score{gap:16px}.rc .st{font-size:15px;letter-spacing:2px}}
 </style>
 <section class="rev" id="stimmen">
   <div class="wrap top">
-    <div><p class="eyebrow">Bewertungen</p><h2><span class="ln"><span>Das sagen unsere Gäste</span></span></h2></div>
-    <a class="gbox" href="https://www.google.com/maps/place/Amor%E2%80%99s+Kebab/@52.1380523,11.7338595,17z/data=!4m8!3m7!1s0x47af59d96042e44f:0x72a14da6d6717e36!8m2!3d52.1380523!4d11.7338595!9m1!1b1!16s%2Fg%2F11tjk61nzk" target="_blank" rel="noopener"><b>4,9</b><span><span class="st">★★★★★</span><small>rund 360 Bewertungen bei Google</small></span><span class="ar">↗</span></a>
+    <div><p class="eyebrow">Bewertungen</p><h2><span class="ln"><span>Das sagen</span></span><span class="ln"><span>unsere Gäste.</span></span></h2></div>
+    <div class="score"><span class="big">4,9</span><div><span class="st" aria-label="4,9 von 5 Sternen">★★★★★</span><small>rund 360 Bewertungen auf Google</small><a class="gbtn" href="https://www.google.com/maps/place/Amor%E2%80%99s+Kebab/@52.1380523,11.7338595,17z/data=!4m8!3m7!1s0x47af59d96042e44f:0x72a14da6d6717e36!8m2!3d52.1380523!4d11.7338595!9m1!1b1!16s%2Fg%2F11tjk61nzk" target="_blank" rel="noopener"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Alle Bewertungen auf Google →</a></div></div>
   </div>
-  <div class="rtrack" id="rtrack" aria-label="Google-Bewertungen"></div>
-  <div class="wrap rnav"><div class="arrows"><button id="rp" aria-label="Vorherige Bewertungen">←</button><button id="rn" aria-label="Nächste Bewertungen">→</button></div><div class="rbar"><i id="rbar"></i></div><a class="btn" href="https://www.google.com/maps/place/Amor%E2%80%99s+Kebab/@52.1380523,11.7338595,17z/data=!4m8!3m7!1s0x47af59d96042e44f:0x72a14da6d6717e36!8m2!3d52.1380523!4d11.7338595!9m1!1b1!16s%2Fg%2F11tjk61nzk" target="_blank" rel="noopener">Alle Google-Bewertungen ansehen ↗</a></div>
+  <div class="mqw"><div class="mqr" id="mqr" aria-label="Google-Bewertungen"></div></div>
 </section>
 
 <!-- ============ VISIT ============ -->
@@ -642,22 +634,16 @@ tick();setInterval(tick,1000);
 /* Vorher-Nachher */
 const cmp=$("#cmp");$("#cmpr").addEventListener("input",e=>cmp.style.setProperty("--x",e.target.value+"%"));
 
-/* Bewertungen: Karussell */
-const rt=$("#rtrack");
-rt.innerHTML=REVIEWS.map(r=>{const pu=`https://www.google.com/maps/contrib/${r[2]}/reviews`;return `<figure class="rc" style="margin:0"><a class="who" href="${pu}" target="_blank" rel="noopener"><img class="av" src="img/av/${r[1]}.jpg" alt="" loading="lazy" draggable="false"><span><b>${esc(r[0])}</b><small>${r[3]?esc(r[3])+" · ":""}Google-Profil ansehen</small></span></a><span class="st" aria-label="5 von 5 Sternen">★★★★★</span><p>„${esc(r[4])}“</p></figure>`}).join("");
-const cardW=()=>rt.querySelector(".rc").offsetWidth+18;
-$("#rp").onclick=()=>{rt.scrollBy({left:-cardW(),behavior:"smooth"});rPause()};
-$("#rn").onclick=()=>{rt.scrollBy({left:cardW(),behavior:"smooth"});rPause()};
-function rBar(){const max=rt.scrollWidth-rt.clientWidth,vis=rt.clientWidth/rt.scrollWidth;$("#rbar").style.width=(vis*100)+"%";$("#rbar").style.left=(max>0?rt.scrollLeft/max*(100-vis*100):0)+"%"}
-rt.addEventListener("scroll",rBar,{passive:true});addEventListener("resize",rBar);rBar();
-let rHold=0;function rPause(){rHold=Date.now()+7000}
-setInterval(()=>{if(Date.now()<rHold||RM||document.hidden)return;const r=rt.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const max=rt.scrollWidth-rt.clientWidth;rt.scrollTo({left:rt.scrollLeft>=max-4?0:rt.scrollLeft+cardW(),behavior:"smooth"})},4500);
-rt.addEventListener("pointerenter",rPause);rt.addEventListener("touchstart",rPause,{passive:true});
-let dx=0,ds=0,dn=false,moved=false;
-rt.addEventListener("pointerdown",e=>{if(e.pointerType!=="mouse")return;dn=true;moved=false;dx=e.clientX;ds=rt.scrollLeft;rt.classList.add("drag")});
-addEventListener("pointermove",e=>{if(!dn)return;const d=e.clientX-dx;if(Math.abs(d)>4)moved=true;rt.scrollLeft=ds-d});
-addEventListener("pointerup",()=>{if(!dn)return;dn=false;rt.classList.remove("drag");rPause()});
-rt.addEventListener("click",e=>{if(moved){e.preventDefault();moved=false}},true);
+/* Bewertungen: Endlos-Laufband */
+const card=r=>{const pu=`https://www.google.com/maps/contrib/${r[2]}/reviews`;return `<figure class="rc" style="margin:0"><p>„${esc(r[4])}“</p><figcaption class="foot2"><a class="who" href="${pu}" target="_blank" rel="noopener"><img class="av" src="img/av/${r[1]}.jpg" alt="" loading="lazy" draggable="false"><span><b>${esc(r[0])}</b><small>Google-Rezension</small></span></a><span class="st" aria-label="5 von 5 Sternen">★★★★★</span></figcaption></figure>`};
+const mqr=$("#mqr");mqr.innerHTML=REVIEWS.map(card).join("")+REVIEWS.map(card).join("").replace(/<figure /g,'<figure aria-hidden="true" ');
+{let x=0,v=.6,tv=.6,half=0;const mh=()=>half=mqr.scrollWidth/2;mh();addEventListener("resize",mh);
+ mqr.addEventListener("pointerenter",()=>tv=0);mqr.addEventListener("pointerleave",()=>tv=.6);
+ let mon=false;new IntersectionObserver(e=>{mon=e[0].isIntersecting}).observe(mqr);
+ (function mloop(){if(mon&&!RM){v+=(tv-v)*.06;x-=v;if(-x>=half)x+=half;mqr.style.transform=`translateX(${x}px)`}requestAnimationFrame(mloop)})();
+ let sx=0,sx0=0,drag=false;mqr.addEventListener("touchstart",e=>{drag=true;sx=e.touches[0].clientX;sx0=x;tv=0},{passive:true});
+ mqr.addEventListener("touchmove",e=>{if(!drag)return;x=sx0+(e.touches[0].clientX-sx);if(-x>=half)x+=half;if(x>0)x-=half},{passive:true});
+ mqr.addEventListener("touchend",()=>{drag=false;tv=.6});}
 
 /* Mobilmenü */
 const bg=$("#burger"),sh=$("#sheet");let lenis=null;
@@ -698,7 +684,7 @@ else{
  ScrollTrigger.create({trigger:cmp,start:"top 70%",once:true,onEnter:()=>{const o={x:50};gsap.timeline().to(o,{x:22,duration:1,ease:"power2.inOut",onUpdate:()=>cmp.style.setProperty("--x",o.x+"%")}).to(o,{x:50,duration:1.2,ease:"power2.inOut",onUpdate:()=>{cmp.style.setProperty("--x",o.x+"%");$("#cmpr").value=o.x}})}});
  gsap.from(".tl>div",{y:24,opacity:0,stagger:.1,duration:.9,ease:"power3.out",scrollTrigger:{trigger:".tl",start:"top 88%"}});
  // Bewertungen
- gsap.from(".rc",{x:60,opacity:0,duration:1,ease:"power3.out",stagger:.06,scrollTrigger:{trigger:"#rtrack",start:"top 85%"}});
+ gsap.from(".mqw",{opacity:0,y:40,duration:1.1,ease:"power3.out",scrollTrigger:{trigger:".mqw",start:"top 88%"}});
  // Leuchtschild
  ScrollTrigger.create({trigger:"#sign",start:"top 85%",onEnter:()=>{const s=$("#sign");let n=0;const f=setInterval(()=>{s.classList.toggle("lit");if(++n>5){clearInterval(f);s.classList.add("lit")}},120)},onLeaveBack:()=>$("#sign").classList.remove("lit")});
  addEventListener("load",()=>ScrollTrigger.refresh());
