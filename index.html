@@ -92,35 +92,32 @@ h2{font-size:clamp(44px,6.2vw,96px)}
   <symbol id="mark" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#241713" stroke="#e7c9a2" stroke-width="1.6"/><path d="M32 52C20.5 43.5 14 38 14 29.5 14 23.5 18.6 19.8 23.6 19.8c3.7 0 6.6 2.3 8.4 5.2 1.8-2.9 4.7-5.2 8.4-5.2 5 0 9.6 3.7 9.6 9.7C50 38 43.5 43.5 32 52Z" fill="url(#mg)"/><path d="M18 30h28M20 36h24M24 42h16" stroke="#7a2913" stroke-width="1.8" stroke-linecap="round" opacity=".7"/><path d="M32 19c-4.6-4.4-1.2-8.2-2-12.6 4.6 2.6 8.2 7.2 5.4 11.6 1.8-1.6 2.6-3.4 2.8-5.2 2.6 3.8.2 7.6-2.6 8.2Z" fill="#f29a4a"/><path d="M11 54 53 12" stroke="#e7c9a2" stroke-width="2" stroke-linecap="round"/></symbol>
 </defs></svg>
 
-<!-- ============ HERO: Glut ============ -->
+<!-- ============ HERO: Flammenherz ============ -->
 <style>
-.hero{position:relative;height:100svh;min-height:620px;overflow:hidden;background:#0d0908}
-.hero canvas,.hero .fallback{position:absolute;inset:0;width:100%;height:100%;display:block}
-.hero .fallback{object-fit:cover;object-position:50% 60%;opacity:0;transition:opacity .8s}
-.hero.nogl .fallback{opacity:.55}
-.hero .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(13,9,8,.55) 0%,rgba(13,9,8,0) 48%),linear-gradient(0deg,rgba(13,9,8,.7) 0%,rgba(13,9,8,0) 30%)}
-.hero .copy{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:0 max(4.5vw,20px) clamp(36px,8vh,80px);max-width:1440px;margin:0 auto;pointer-events:none}
-.hero .copy a{pointer-events:auto}
+.hero{position:relative;min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;overflow:hidden;background:radial-gradient(60% 70% at 72% 55%,#1c100b 0%,var(--bg) 70%)}
+.hero .copy{position:relative;z-index:2;padding:110px 0 60px max(4.5vw,20px);max-width:720px}
 .hero .slogan{font-size:clamp(28px,3vw,42px);display:inline-block;transform:rotate(-3deg);transform-origin:left;margin:0 0 4px}
-.hero h1{font-size:clamp(62px,8.6vw,140px);line-height:.88;text-shadow:0 4px 40px rgba(0,0,0,.6)}
-.hero p.lead{max-width:440px;margin:22px 0 28px;font-size:clamp(16.5px,1.3vw,19px);color:#ece1d4;text-shadow:0 2px 18px rgba(0,0,0,.8)}
+.hero h1{font-size:clamp(62px,8.2vw,136px);line-height:.88}
+.hero p.lead{max-width:440px;margin:22px 0 28px;font-size:clamp(16.5px,1.3vw,19px);color:#e2d6c8}
 .hero .ctas{display:flex;flex-wrap:wrap;gap:12px}
-.hero .tip{position:absolute;right:max(4.5vw,20px);bottom:clamp(36px,8vh,80px);z-index:2;font-size:13px;font-weight:700;color:#d8c7b6;display:flex;align-items:center;gap:10px;pointer-events:none;text-shadow:0 2px 12px #000}
-.hero .tip i{width:9px;height:9px;border-radius:50%;background:var(--acc2);box-shadow:0 0 12px 3px rgba(242,154,74,.7);animation:emb 1.6s ease-in-out infinite alternate}
-@keyframes emb{to{opacity:.4;transform:scale(.7)}}
-@media(max-width:700px){.hero .tip{display:none}.hero .copy{padding-bottom:40px}}
+.fire{position:relative;height:100svh;min-height:560px}
+.fire canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:pointer}
+.fire .sub{position:absolute;left:50%;bottom:9%;transform:translateX(-50%);font-size:13px;font-weight:700;color:var(--mute);white-space:nowrap;pointer-events:none}
+@media(max-width:900px){
+ .hero{grid-template-columns:1fr;align-content:start}
+ .fire{order:-1;height:54svh;min-height:340px;margin-top:70px}
+ .hero .copy{padding:0 max(4.5vw,20px) 48px}
+ .fire .sub{display:none}
+}
 </style>
 <section class="hero" id="top">
-  <img class="fallback" src="img/hero.jpg" alt="Döner im Brot vor dem Restaurant Amor's Kebab in Heyrothsberge">
-  <canvas id="glut" aria-hidden="true"></canvas>
-  <div class="shade"></div>
   <div class="copy">
     <p class="slogan neon">Liebe auf den ersten Biss</p>
     <h1><span class="ln"><span>Döner</span></span><span class="ln"><span>mit Liebe.</span></span></h1>
     <p class="lead">Frisch vom Spieß, mit Grillgemüse und hausgemachten Soßen. Direkt an der B1 in Heyrothsberge.</p>
     <div class="ctas"><a class="btn acc" href="#karte">Speisekarte ansehen</a><a class="btn" href="#besuch">Anfahrt</a></div>
   </div>
-  <p class="tip"><i></i>Fahr mit der Maus über die Glut</p>
+  <div class="fire"><canvas id="heart" aria-label="Ein Herz aus Flammen, das langsam schlägt" role="img"></canvas><p class="sub">Klick für Funken</p></div>
 </section>
 
 <!-- ============ INTRO ============ -->
@@ -527,81 +524,81 @@ $("#hours").innerHTML=HOURS.map((h,i)=>`<tr class="${i===dow?"today":""}"><td>${
 /* ---------- Signature-Raster ---------- */
 $("#sgrid").innerHTML=DISHES.slice(0,8).map(d=>`<article class="sd"><div class="media"><img src="img/${d[0]}.jpg" alt="${esc(d[1])}" loading="lazy"></div><div class="meta"><h3>${esc(d[1])}</h3><span class="pr">${esc(d[2])}</span></div><p>${esc(d[3])}</p></article>`).join("");
 
-/* ---------- Glut-Shader im Startbereich ---------- */
-const GL={grow:0,scroll:0};
+/* ---------- Flammenherz (WebGL) ---------- */
+const FH={intro:0,burst:0};
 (function(){
- const cv=$("#glut"),hero=$(".hero");const gl=cv.getContext("webgl",{premultipliedAlpha:false,antialias:false});
- if(!gl){hero.classList.add("nogl");return}
+ const cv=$("#heart"),box=cv.parentNode;const gl=cv.getContext("webgl",{premultipliedAlpha:false,antialias:false,alpha:true});
+ if(!gl)return;
  const VS="attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}";
  const FS=`precision highp float;
-uniform sampler2D uImg,uHeat;uniform vec2 uRes,uImgS;uniform float uT,uGrow,uMob;
+uniform vec2 uRes,uM;uniform float uT,uIn,uBurst,uHover;
 float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
-float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return v;}
+float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p=p*2.07+vec2(3.1,1.7);a*=.5;}return v;}
 float dot2(vec2 v){return dot(v,v);}
 float sdHeart(vec2 p){p.x=abs(p.x);if(p.y+p.x>1.)return sqrt(dot2(p-vec2(.25,.75)))-sqrt(2.)/4.;return sqrt(min(dot2(p-vec2(0.,1.)),dot2(p-.5*max(p.x+p.y,0.))))*sign(p.x-p.y);}
+vec3 ramp(float t){t=clamp(t,0.,1.);vec3 c=mix(vec3(0.),vec3(.55,.06,.02),smoothstep(0.,.3,t));c=mix(c,vec3(1.,.38,.06),smoothstep(.25,.6,t));c=mix(c,vec3(1.,.78,.35),smoothstep(.55,.85,t));c=mix(c,vec3(1.,.96,.85),smoothstep(.85,1.,t));return c;}
 void main(){
- vec2 fc=gl_FragCoord.xy,uv=fc/uRes;float asp=uRes.x/uRes.y;
- vec2 c=uMob>.5?vec2(.5,.62):vec2(.66,.5);
- float sc=uMob>.5?.4:.62;
- vec2 hp=vec2((uv.x-c.x)*asp,uv.y-c.y)/sc+vec2(0.,.5);
- float d=sdHeart(hp);
- float heat=texture2D(uHeat,vec2(uv.x,1.-uv.y)).r;
- float nz=fbm(uv*vec2(asp,1.)*5.+vec2(0.,-uT*.06));
- float f=(uGrow-1.)-d*1.5+heat*1.3+(nz-.5)*.55;
- // Bild als cover
- float ia=uImgS.x/uImgS.y;vec2 iuv=uv;
- if(asp>ia){iuv.y=(uv.y-.5)*ia/asp+.5;}else{iuv.x=(uv.x-.5)*asp/ia+.5;}
- iuv.y=1.-iuv.y;if(asp>ia){float hh=.5*ia/asp;iuv.y=iuv.y-.5+clamp(.68,hh,1.-hh);iuv.x-=uMob>.5?0.:.27;}
- float edge=1.-smoothstep(0.,.35,f);
- iuv+=vec2(n(uv*30.+uT*.5)-.5,n(uv*30.-uT*.4)-.5)*.006*edge;
- vec3 img=texture2D(uImg,clamp(iuv,0.,1.)).rgb;img*=step(0.,iuv.x)*step(iuv.x,1.);
- // verkohlte Oberfläche
- float g=fbm(uv*vec2(asp,1.)*14.);
- vec3 charc=mix(vec3(.035,.025,.022),vec3(.09,.06,.05),g);
- float sp=step(.985,h(floor(fc/3.)+floor(uT*3.)))*smoothstep(-.35,0.,f);
- charc+=vec3(1.,.45,.1)*sp*.6;
- float rev=smoothstep(.02,.12,f);
- vec3 col=mix(charc,img*1.02,rev);
- float band=smoothstep(-.10,0.,f)*(1.-smoothstep(.0,.09,f));
- float fl=.7+.3*n(uv*12.+uT*.8);
- vec3 glow=mix(vec3(.9,.18,.02),vec3(1.,.78,.32),smoothstep(.3,.9,band*fl));
- col+=glow*band*1.3*fl;
- col+=vec3(1.,.35,.05)*smoothstep(-.3,0.,f)*(1.-rev)*.12;
- col*=1.-.35*length((uv-.5)*vec2(1.,.8));
- gl_FragColor=vec4(col,1.);
+ vec2 uv=(gl_FragCoord.xy-.5*uRes)/uRes.y;
+ float beatT=fract(uT/1.25);float beat=exp(-beatT*9.)+.55*exp(-max(beatT-.18,0.)*12.)*step(.18,beatT);
+ float sc=.36*(1.+.03*beat);
+ vec2 p=uv/sc+vec2(0.,.52);
+ float wind=(uM.x-.5)*uHover;
+ float lean=max(p.y,0.);
+ vec2 q=p;q.x-=wind*lean*.35;
+ float t=uT*1.35;
+ float n1=fbm(vec2(q.x*3.2,q.y*2.4-t));
+ float n2=fbm(vec2(q.x*7.,q.y*5.-t*1.7)+3.);
+ float L=.4+.12*beat+.25*uBurst;
+ vec2 s=q-vec2((n2-.5)*.08,max(n1-.28,0.)*L*1.6);
+ float d0=sdHeart(p);
+ float d=min(sdHeart(s),d0+.01);
+ float md=length(uv-((uM-.5)*vec2(uRes.x/uRes.y,1.)));
+ float flare=uHover*exp(-md*md*14.);
+ float n3=fbm(vec2(q.x*11.,q.y*6.-t*2.4)+7.);
+ float fl=1.-max(d,0.)*(5.5-2.*flare)-(1.-n3)*.85;
+ fl*=smoothstep(-.09,0.,d);
+ float tongue=pow(clamp(fl,0.,1.),1.6)*1.5*(1.+.4*flare);
+ float core=exp(-abs(d0)*70.)*(.6+.5*n3);
+ float inside=smoothstep(.02,-.25,d0);
+ float T=tongue*(.75+.25*beat)+core*.45;
+ T*=uIn;
+ vec3 col=ramp(T);
+ col+=vec3(.3,.05,.02)*inside*(.12+.12*n1)*uIn;
+ col+=vec3(1.,.3,.05)*exp(-max(d0,0.)*3.)*.10*uIn*(1.+beat);
+ float a=clamp(max(max(col.r,col.g),col.b)*1.4,0.,1.);
+ gl_FragColor=vec4(col,a);
 }`;
  function sh(t,src){const s=gl.createShader(t);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)){console.warn(gl.getShaderInfoLog(s));return null}return s}
- const pr=gl.createProgram(),v=sh(gl.VERTEX_SHADER,VS),fsh=sh(gl.FRAGMENT_SHADER,FS);if(!v||!fsh){hero.classList.add("nogl");return}
- gl.attachShader(pr,v);gl.attachShader(pr,fsh);gl.linkProgram(pr);gl.useProgram(pr);
- const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+ const pr=gl.createProgram(),v=sh(gl.VERTEX_SHADER,VS),f=sh(gl.FRAGMENT_SHADER,FS);if(!v||!f)return;
+ gl.attachShader(pr,v);gl.attachShader(pr,f);gl.linkProgram(pr);gl.useProgram(pr);
+ gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
  const loc=gl.getAttribLocation(pr,"p");gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+ gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
  const U=k=>gl.getUniformLocation(pr,k);
- function tex(unit){const t=gl.createTexture();gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,t);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);return t}
- const tImg=tex(0),tHeat=tex(1);
- gl.uniform1i(U("uImg"),0);gl.uniform1i(U("uHeat"),1);
- gl.activeTexture(gl.TEXTURE0);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([20,14,12,255]));
- const im=new Image();im.onload=()=>{gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tImg);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);gl.uniform2f(U("uImgS"),im.width,im.height);ready=true};im.src="img/hero.jpg";
- let ready=false;gl.uniform2f(U("uImgS"),1179,1492);
- // Hitzekarte
- const HC=document.createElement("canvas"),hx=HC.getContext("2d");
- function size(){const dpr=Math.min(devicePixelRatio||1,1.5);cv.width=hero.clientWidth*dpr;cv.height=hero.clientHeight*dpr;gl.viewport(0,0,cv.width,cv.height);gl.uniform2f(U("uRes"),cv.width,cv.height);gl.uniform1f(U("uMob"),hero.clientWidth<700?1:0);HC.width=256;HC.height=Math.round(256*hero.clientHeight/hero.clientWidth);hx.fillStyle="#000";hx.fillRect(0,0,HC.width,HC.height)}
+ // Funken (2D, darübergelegt)
+ const sp=document.createElement("canvas");sp.style.cssText="position:absolute;inset:0;width:100%;height:100%;pointer-events:none";box.appendChild(sp);const sx=sp.getContext("2d");
+ let W=0,H=0;const parts=[];
+ function size(){const dpr=Math.min(devicePixelRatio||1,1.5);W=box.clientWidth;H=box.clientHeight;cv.width=W*dpr;cv.height=H*dpr;gl.viewport(0,0,cv.width,cv.height);gl.uniform2f(U("uRes"),cv.width,cv.height);sp.width=W;sp.height=H}
  size();addEventListener("resize",size);
- let lx=null,ly=null;
- function paint(x,y){const r=hero.getBoundingClientRect(),px=(x-r.left)/r.width*HC.width,py=(y-r.top)/r.height*HC.height;
-  const steps=lx==null?1:Math.max(1,Math.ceil(Math.hypot(px-lx,py-ly)/3));
-  for(let i=1;i<=steps;i++){const qx=lx==null?px:lx+(px-lx)*i/steps,qy=ly==null?py:ly+(py-ly)*i/steps;const g=hx.createRadialGradient(qx,qy,0,qx,qy,HC.width*.06);g.addColorStop(0,"rgba(255,255,255,.22)");g.addColorStop(1,"rgba(255,255,255,0)");hx.fillStyle=g;hx.fillRect(qx-40,qy-40,80,80)}
-  lx=px;ly=py}
- hero.addEventListener("pointermove",e=>paint(e.clientX,e.clientY));hero.addEventListener("pointerleave",()=>{lx=ly=null});
- hero.addEventListener("touchmove",e=>{const t=e.touches[0];paint(t.clientX,t.clientY)},{passive:true});
- let on=true;new IntersectionObserver(e=>{on=e[0].isIntersecting}).observe(hero);
+ let mx=.5,my=.5,tmx=.5,hov=0,thov=0;
+ box.addEventListener("pointermove",e=>{const r=box.getBoundingClientRect();tmx=(e.clientX-r.left)/r.width;my=1-(e.clientY-r.top)/r.height;thov=1});
+ box.addEventListener("pointerleave",()=>{thov=0;tmx=.5});
+ function spark(n,burst){const sc=.36*H;for(let i=0;i<n;i++){const a=(Math.random()*.9-.45)*Math.PI*(burst?2:1)+(burst?0:0);const hx=16*Math.pow(Math.sin(a),3),hy=13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a);
+  const xp=hx/16*.62,yp=(hy+17)/29;parts.push({x:W/2+xp*sc,y:H/2-(yp-.52)*sc-sc*.05,vx:(Math.random()-.5)*(burst?5:.6),vy:-(burst?2+Math.random()*5:.6+Math.random()*1.4),l:1,s:.8+Math.random()*1.8})}}
+ box.addEventListener("click",()=>{spark(70,true);if(window.gsap)gsap.fromTo(FH,{burst:1},{burst:0,duration:1.6,ease:"power2.out"})});
+ let on=true;new IntersectionObserver(e=>{on=e[0].isIntersecting}).observe(box);
  const t0=performance.now();
  function frame(now){requestAnimationFrame(frame);if(!on)return;
-  hx.globalCompositeOperation="source-over";hx.fillStyle="rgba(0,0,0,.010)";hx.fillRect(0,0,HC.width,HC.height);
-  gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,tHeat);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,HC);
-  const t=(now-t0)/1000;if(RM)GL.grow=1;
-  gl.uniform1f(U("uT"),t);gl.uniform1f(U("uGrow"),ready?GL.grow+GL.scroll:0);
-  gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
+  const t=(now-t0)/1000;mx+=(tmx-mx)*.05;hov+=(thov-hov)*.05;if(RM)FH.intro=1;
+  gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
+  gl.uniform1f(U("uT"),t);gl.uniform1f(U("uIn"),FH.intro);gl.uniform1f(U("uBurst"),FH.burst);gl.uniform1f(U("uHover"),hov);gl.uniform2f(U("uM"),mx,my);
+  gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+  if(!RM&&FH.intro>.5&&Math.random()<.5)spark(1,false);
+  sx.clearRect(0,0,W,H);sx.globalCompositeOperation="lighter";
+  for(let i=parts.length-1;i>=0;i--){const q=parts[i];q.vx+=((mx-.5)*hov*.08)+(Math.random()-.5)*.08;q.vy-=.012;q.x+=q.vx;q.y+=q.vy;q.vx*=.985;q.l-=.008;if(q.l<=0){parts.splice(i,1);continue}
+   sx.fillStyle=`rgba(255,${150+q.l*90|0},${60*q.l|0},${q.l})`;sx.shadowColor="#ff8a2a";sx.shadowBlur=8;sx.beginPath();sx.arc(q.x,q.y,q.s*q.l+.3,0,7);sx.fill()}
+ }
  requestAnimationFrame(frame);
 })();
 
@@ -652,11 +649,11 @@ else{
   lenis.on("scroll",e=>{const n=$("#nav");n.classList.toggle("solid",e.scroll>30);n.classList.toggle("hide",e.direction===1&&e.scroll>innerHeight*.8&&!sh.classList.contains("open"))});}
  // Hero
  const h=gsap.timeline({delay:.15});
- h.to(GL,{grow:1,duration:2.6,ease:"power2.inOut"},.3)
+ h.to(FH,{intro:1,duration:2,ease:"power2.out"},.2)
   .from(".hero h1 .ln>span",{yPercent:110,duration:1.2,ease:"power4.out",stagger:.1},.2)
   .from(".hero .slogan",{opacity:0,duration:.06,repeat:6,yoyo:true},.7)
   .from(".hero .lead,.hero .ctas",{y:24,opacity:0,duration:1,ease:"power3.out",stagger:.08},.6);
- gsap.to(GL,{scroll:2.2,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}});
+ gsap.to(".fire",{yPercent:12,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}});
  // Überschriften
  $$("h2").forEach(el=>gsap.from(el.querySelectorAll(".ln>span"),{yPercent:110,duration:1.1,ease:"power4.out",stagger:.08,scrollTrigger:{trigger:el,start:"top 88%"}}));
  // Haltungstext Wort für Wort
