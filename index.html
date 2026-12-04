@@ -362,38 +362,33 @@ h2{font-size:clamp(44px,6.2vw,96px)}
 <!-- ============ REVIEWS ============ -->
 <style>
 .rev{padding:clamp(100px,12vw,160px) 0;background:var(--bg2)}
-.rev .grid{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(30px,6vw,90px)}
-.score{margin-top:30px}
-.score b{display:block;font:800 clamp(80px,9vw,140px)/.9 var(--disp);font-stretch:80%}
-.score .st{color:var(--acc2);font-size:20px;letter-spacing:3px}
-.score p{color:var(--mute);margin:6px 0 26px;font-size:14.5px}
-.qbox{position:relative;min-height:340px}
-.q{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .8s var(--ease),visibility .8s}
-.q.on{opacity:1;visibility:visible}
-.q p{font:700 clamp(26px,2.9vw,42px)/1.22 var(--disp);font-stretch:90%;margin:0;letter-spacing:-.005em}
-.q .who{display:flex;align-items:center;gap:12px;margin-top:28px;font-size:14px;color:var(--mute)}
-.q .who b{color:var(--ink);font-size:15px;display:block}
-.q .av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;flex:none}
-.qnav{display:flex;align-items:center;gap:14px;margin-top:8px}
-.qnav button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--ink);font-size:18px;cursor:pointer;transition:background .3s}
-.qnav button:hover{background:rgba(243,234,223,.08)}
-.qbar{flex:1;height:2px;background:var(--line);position:relative;overflow:hidden;max-width:220px}
-.qbar i{position:absolute;inset:0;background:var(--acc);transform-origin:left;transform:scaleX(0)}
-.qcount{font:700 13px var(--body);color:var(--mute);font-variant-numeric:tabular-nums}
-@media(max-width:900px){.rev .grid{grid-template-columns:1fr}.qbox{min-height:380px}}
+.rev .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:28px;margin-bottom:clamp(36px,4vw,56px)}
+.rev h2{font-size:clamp(40px,4.6vw,72px)}
+.gbox{display:flex;align-items:center;gap:18px;padding:16px 22px;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.02);text-decoration:none;transition:border-color .3s,background .3s}
+.gbox:hover{border-color:rgba(243,234,223,.3);background:rgba(255,255,255,.04)}
+.gbox b{font:800 46px/1 var(--disp);font-stretch:80%}
+.gbox .st{display:block;color:var(--acc2);letter-spacing:2px;font-size:15px}
+.gbox small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.gbox .ar{font-size:18px;color:var(--mute);margin-left:6px}
+.rgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.rc{display:flex;flex-direction:column;gap:18px;padding:28px 26px 24px;border-radius:20px;background:#201814;border:1px solid var(--line);transition:border-color .3s}
+.rc:hover{border-color:rgba(243,234,223,.22)}
+.rc .st{color:var(--acc2);letter-spacing:2px;font-size:14px}
+.rc p{margin:0;font-size:16.5px;line-height:1.6;color:#eadfd2;flex:1}
+.rc .who{display:flex;align-items:center;gap:12px;padding-top:18px;border-top:1px solid var(--line)}
+.rc .av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:700 15px var(--body);color:#fff;flex:none}
+.rc .who b{display:block;font-size:15px}
+.rc .who small{color:var(--mute);font-size:12.5px}
+@media(max-width:980px){.rgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.rgrid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:calc(-1*max(4.5vw,20px));padding:6px max(4.5vw,20px) 24px;gap:12px}.rgrid::-webkit-scrollbar{display:none}.rc{flex:none;width:82vw;scroll-snap-align:center}}
 </style>
 <section class="rev" id="stimmen">
-  <div class="wrap grid">
-    <div>
-      <p class="eyebrow">Bewertungen</p>
-      <h2><span class="ln"><span>Das sagen</span></span><span class="ln"><span>unsere Gäste</span></span></h2>
-      <div class="score"><b>4,9</b><span class="st">★★★★★</span><p>aus rund 360 Bewertungen bei Google</p>
-      <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Amor%27s+Kebab+K%C3%B6nigsborner+Str.+1+39175+Biederitz" target="_blank" rel="noopener">Alle Bewertungen auf Google</a></div>
+  <div class="wrap">
+    <div class="top">
+      <div><p class="eyebrow">Bewertungen</p><h2><span class="ln"><span>Das sagen unsere Gäste</span></span></h2></div>
+      <a class="gbox" href="https://www.google.com/maps/search/?api=1&amp;query=Amor%27s+Kebab+K%C3%B6nigsborner+Str.+1+39175+Biederitz" target="_blank" rel="noopener"><b>4,9</b><span><span class="st">★★★★★</span><small>rund 360 Bewertungen bei Google</small></span><span class="ar">↗</span></a>
     </div>
-    <div>
-      <div class="qbox" id="qbox" aria-live="polite"></div>
-      <div class="qnav"><button id="qp" aria-label="Vorherige Bewertung">←</button><button id="qn" aria-label="Nächste Bewertung">→</button><div class="qbar"><i id="qbar"></i></div><span class="qcount" id="qc"></span></div>
-    </div>
+    <div class="rgrid" id="rgrid"></div>
   </div>
 </section>
 
@@ -527,7 +522,7 @@ const MENU={
   ["Bier","0,33 l","3,50","A"],["Radler","0,33 l","3,50",""],["Hefeweizen","0,5 l","4,50",""],["Alkoholfreies Bier","0,33 l","3,50",""]]}
 };
 const REVIEWS=[
- ["Maddy S.","Wirklich ein Hammer leckerer Döner und Lahmacun, den die Jungs hier zaubern. Mit schön gebratenem Gemüse und einem Spritzer Limette. Der Schlenker von der Autobahn hat sich definitiv gelohnt!"],
+ ["Maddy S.","Wirklich ein Hammer leckerer Döner und Lahmacun, den die Jungs hier zaubern. Der Schlenker von der Autobahn hat sich definitiv gelohnt!"],
  ["D. Singer","Für mich mit Abstand einer der besten Imbisse in der Umgebung! Alles wird frisch zubereitet, die Portionen sind großzügig und das Preis-Leistungs-Verhältnis ist top."],
  ["Lena Shlz","Die Jungs sind einfach der Knaller: witzig, fleißig, super freundlich und immer zuvorkommend. Man kommt rein und fühlt sich direkt willkommen."],
  ["Christin Reifert","Besonders das Grillgemüse ist unglaublich gut und macht den Döner zu etwas Besonderem."],
@@ -606,11 +601,7 @@ const cmp=$("#cmp");$("#cmpr").addEventListener("input",e=>cmp.style.setProperty
 
 /* Bewertungen */
 const COLS=["#b4441d","#8f2440","#2f6b3a","#5b3f8c","#1f6178","#8a6a1a"];
-$("#qbox").innerHTML=REVIEWS.map((r,i)=>`<figure class="q${i?"":" on"}" style="margin:0"><p>„${esc(r[1])}“</p><figcaption class="who"><span class="av" style="background:${COLS[i%COLS.length]}">${esc(r[0][0])}</span><span><b>${esc(r[0])}</b>Google-Bewertung · 5 Sterne</span></figcaption></figure>`).join("");
-let qi=0,qt=null;const qs=$$(".q");
-function showQ(n){qs[qi].classList.remove("on");qi=(n+qs.length)%qs.length;qs[qi].classList.add("on");$("#qc").textContent=`${String(qi+1).padStart(2,"0")} / ${String(qs.length).padStart(2,"0")}`;
- if(window.gsap&&!RM){gsap.killTweensOf("#qbar");gsap.fromTo("#qbar",{scaleX:0},{scaleX:1,duration:7,ease:"none",onComplete:()=>showQ(qi+1)})}}
-$("#qp").onclick=()=>showQ(qi-1);$("#qn").onclick=()=>showQ(qi+1);
+$("#rgrid").innerHTML=REVIEWS.slice(0,6).map((r,i)=>`<figure class="rc" style="margin:0"><span class="st" aria-label="5 von 5 Sternen">★★★★★</span><p>„${esc(r[1])}“</p><figcaption class="who"><span class="av" style="background:${COLS[i%COLS.length]}">${esc(r[0][0])}</span><span><b>${esc(r[0])}</b><small>Google-Bewertung</small></span></figcaption></figure>`).join("");
 
 /* Mobilmenü */
 const bg=$("#burger"),sh=$("#sheet");let lenis=null;
@@ -618,7 +609,7 @@ function menu(o){sh.classList.toggle("open",o);bg.setAttribute("aria-expanded",o
 bg.onclick=()=>menu(!sh.classList.contains("open"));$$("#sheet a").forEach(a=>a.addEventListener("click",()=>menu(false)));
 
 /* Bewegung */
-if(!window.gsap||RM){$$(".intro .big").forEach(b=>b.style.color="var(--ink)");$("#qc").textContent=`01 / ${String(qs.length).padStart(2,"0")}`;$("#sign").classList.add("lit");}
+if(!window.gsap||RM){$$(".intro .big").forEach(b=>b.style.color="var(--ink)");$("#sign").classList.add("lit");}
 else{
  gsap.registerPlugin(ScrollTrigger);
  if(window.Lenis){lenis=new Lenis({lerp:.1});lenis.on("scroll",ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1e3));gsap.ticker.lagSmoothing(0);
@@ -653,8 +644,7 @@ else{
  ScrollTrigger.create({trigger:cmp,start:"top 70%",once:true,onEnter:()=>{const o={x:50};gsap.timeline().to(o,{x:22,duration:1,ease:"power2.inOut",onUpdate:()=>cmp.style.setProperty("--x",o.x+"%")}).to(o,{x:50,duration:1.2,ease:"power2.inOut",onUpdate:()=>{cmp.style.setProperty("--x",o.x+"%");$("#cmpr").value=o.x}})}});
  gsap.from(".tl>div",{y:24,opacity:0,stagger:.1,duration:.9,ease:"power3.out",scrollTrigger:{trigger:".tl",start:"top 88%"}});
  // Bewertungen
- ScrollTrigger.create({trigger:"#stimmen",start:"top 70%",once:true,onEnter:()=>showQ(0)});
- $("#qc").textContent=`01 / ${String(qs.length).padStart(2,"0")}`;
+ gsap.from(".rc",{y:40,opacity:0,duration:1,ease:"power3.out",stagger:.08,scrollTrigger:{trigger:"#rgrid",start:"top 85%"}});
  // Leuchtschild
  ScrollTrigger.create({trigger:"#sign",start:"top 85%",onEnter:()=>{const s=$("#sign");let n=0;const f=setInterval(()=>{s.classList.toggle("lit");if(++n>5){clearInterval(f);s.classList.add("lit")}},120)},onLeaveBack:()=>$("#sign").classList.remove("lit")});
  addEventListener("load",()=>ScrollTrigger.refresh());
