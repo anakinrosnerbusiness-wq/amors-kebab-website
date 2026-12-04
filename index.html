@@ -98,13 +98,13 @@ h2{font-size:clamp(44px,6.2vw,96px)}
 .hero .glow{position:absolute;right:-10%;top:10%;width:60vw;height:80vh;background:radial-gradient(closest-side,rgba(224,96,47,.16),transparent);pointer-events:none;z-index:0}
 .hero .copy{position:relative;z-index:2}
 .hero .slogan{font-size:clamp(28px,3vw,42px);display:inline-block;transform:rotate(-3deg);transform-origin:left;margin:0 0 4px}
-.hero h1{font-size:clamp(70px,10.4vw,170px);line-height:.86}
+.hero h1{font-size:clamp(62px,8.2vw,136px);line-height:.88}
 .hero p.lead{max-width:480px;margin:28px 0 32px;font-size:clamp(16.5px,1.3vw,19px);color:#e2d6c8}
 .hero .ctas{display:flex;flex-wrap:wrap;gap:12px}
 .facts{display:flex;flex-wrap:wrap;gap:16px 44px;margin-top:44px;padding-top:24px;border-top:1px solid var(--line);font-size:13.5px;color:var(--mute)}
 .facts b{display:block;font:800 22px/1.1 var(--disp);font-stretch:85%;color:var(--ink);text-transform:uppercase;letter-spacing:.01em}
 .facts .st{color:var(--acc2);letter-spacing:1px}
-.hero .pic{position:relative;z-index:1;height:min(78svh,780px);aspect-ratio:4/5;max-width:100%;justify-self:end}
+.hero .pic{position:relative;z-index:1;height:min(72svh,720px);aspect-ratio:4/5;max-width:100%;justify-self:end}
 .hero .pic .media{position:absolute;inset:0;border-radius:26px}
 .hero .pic .media img{transform:scale(1.15)}
 .hero .badge{position:absolute;left:-34px;bottom:44px;z-index:2;display:flex;align-items:center;gap:14px;background:rgba(24,18,16,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:18px;padding:14px 18px 14px 14px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
@@ -122,17 +122,11 @@ h2{font-size:clamp(44px,6.2vw,96px)}
   <div class="copy">
     <p class="slogan neon">Liebe auf den ersten Biss</p>
     <h1><span class="ln"><span>Döner</span></span><span class="ln"><span>mit Liebe.</span></span></h1>
-    <p class="lead">Frisch vom Spieß, mit Grillgemüse, hausgemachten Soßen und einem Spritzer Limette. Dazu Pizza, Burger und Pasta, direkt an der B1 in Heyrothsberge.</p>
+    <p class="lead">Frisch vom Spieß, mit Grillgemüse und hausgemachten Soßen. Direkt an der B1 in Heyrothsberge.</p>
     <div class="ctas"><a class="btn acc" href="#karte">Speisekarte ansehen</a><a class="btn" href="#besuch">Anfahrt</a></div>
-    <div class="facts">
-      <div><b>4,9 <span class="st">★★★★★</span></b>360 Google-Bewertungen</div>
-      <div><b id="heroHours">Täglich geöffnet</b>Mo–Sa 10–21, So 11–21 Uhr</div>
-      <div><b>Königsborner Str. 1</b>Biederitz OT Heyrothsberge</div>
-    </div>
   </div>
   <div class="pic">
     <div class="media" id="heroMedia"><img src="img/hero.jpg" alt="Döner im Brot vor dem Restaurant Amor's Kebab in Heyrothsberge" fetchpriority="high"></div>
-    <div class="badge"><img src="img/staff.jpg" alt=""><div><b>Frisch vom Spieß</b><span>Kalb oder Hähnchen</span></div></div>
   </div>
 </section>
 
@@ -142,15 +136,14 @@ h2{font-size:clamp(44px,6.2vw,96px)}
 .intro .big{font:700 clamp(30px,3.9vw,58px)/1.12 var(--disp);font-stretch:88%;letter-spacing:-.01em;max-width:1120px;margin:0}
 .intro .big .w{color:rgba(243,234,223,.16);transition:color .25s}
 .intro .big .w.on{color:var(--ink)}
-.duo{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(16px,2.4vw,32px);margin-top:clamp(60px,8vw,110px);align-items:end}
-.duo .media:first-child{aspect-ratio:4/5}
-.duo .media:last-child{aspect-ratio:5/4}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2.4vw,32px);margin-top:clamp(60px,8vw,110px)}
+.duo .media{aspect-ratio:4/5}
 .cap{position:absolute;left:18px;bottom:16px;z-index:2;font-size:13px;font-weight:700;background:rgba(16,12,11,.6);backdrop-filter:blur(8px);padding:7px 12px;border-radius:99px}
 .pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,48px);margin-top:clamp(60px,7vw,100px);border-top:1px solid var(--line);padding-top:36px}
 .pillars h3{font-size:clamp(26px,2.4vw,34px);margin-bottom:10px}
 .pillars p{margin:0;color:var(--mute);font-size:15.5px;max-width:360px}
 .pillars span{display:block;font:700 13px var(--body);color:var(--acc2);margin-bottom:14px}
-@media(max-width:800px){.duo{grid-template-columns:1fr}.duo .media:first-child{aspect-ratio:4/4.4}.pillars{grid-template-columns:1fr;gap:30px}}
+@media(max-width:800px){.duo{gap:10px}.pillars{grid-template-columns:1fr;gap:30px}}
 </style>
 <section class="intro" id="haltung">
   <div class="wrap">
@@ -168,46 +161,35 @@ h2{font-size:clamp(44px,6.2vw,96px)}
   </div>
 </section>
 
-<!-- ============ SPIESS (3D) ============ -->
+<!-- ============ DREHTELLER (3D) ============ -->
 <style>
-.spit{position:relative;height:460vh;background:radial-gradient(60% 50% at 50% 50%,#2a1813 0%,var(--bg) 70%)}
-.spit .stage{position:sticky;top:0;height:100svh;overflow:hidden;perspective:2400px;perspective-origin:50% 40%}
-.spit .heat{position:absolute;left:50%;top:50%;width:70vmin;height:90vmin;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(240,110,40,.35),rgba(240,110,40,0));filter:blur(30px);pointer-events:none;animation:heat 3.2s ease-in-out infinite alternate}
-@keyframes heat{to{opacity:.6;transform:translate(-50%,-50%) scale(1.08)}}
-.scene{position:absolute;left:50%;top:47%;width:0;height:0;transform-style:preserve-3d;will-change:transform}
-.body{position:absolute;left:0;top:0;transform-style:preserve-3d;transform:rotateX(-9deg)}
-.ring{position:absolute;left:0;top:0;transform-style:preserve-3d;will-change:transform}
-.card{position:absolute;border-radius:12px;overflow:hidden;background:#1d1512;transform-style:preserve-3d}
-.card img{width:100%;height:100%;object-fit:cover;pointer-events:none}
-.card i{position:absolute;inset:0;background:#0c0908;pointer-events:none}
-.rod{position:absolute;left:-3px;width:6px;border-radius:3px;background:linear-gradient(90deg,#6d6660,#e3ddd6 45%,#7c746e);transform:translateZ(0)}
-.rod::before{content:"";position:absolute;left:50%;top:-14px;width:22px;height:22px;border-radius:50%;transform:translateX(-50%);background:radial-gradient(circle at 35% 35%,#f2ede7,#8a827b)}
-.spitT{position:absolute;left:0;top:0;transform:translate(-50%,-50%) translateZ(0);text-align:center;white-space:nowrap;font-size:clamp(50px,12.5vw,230px);line-height:.85;color:var(--ink);pointer-events:none;text-shadow:0 10px 60px rgba(0,0,0,.6)}
-.spitT.front{transform-origin:0 0;letter-spacing:-.005em;text-wrap:balance;z-index:3;font-family:var(--disp);font-weight:800;font-stretch:72%;text-transform:uppercase;margin:0;color:transparent;-webkit-text-stroke:1.4px rgba(243,234,223,.9);text-shadow:none}
-.spitT.front small{opacity:1}
-.scene .spitT small{visibility:hidden}
-.spitT small{display:block;font:400 clamp(26px,3.2vw,48px)/1 var(--script);text-transform:none;margin-bottom:.2em;color:#ffe9ee;text-shadow:0 0 3px #fff,0 0 10px var(--neon),0 0 24px var(--neon)}
-.spit .cap{position:absolute;left:0;right:0;bottom:clamp(22px,5vh,48px);display:flex;justify-content:center;pointer-events:none}
-.spit .cap div{display:flex;align-items:baseline;gap:18px;background:rgba(16,12,11,.7);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:99px;padding:12px 26px}
-.spit .cap b{font:800 clamp(20px,2vw,28px)/1 var(--disp);font-stretch:85%;text-transform:uppercase}
-.spit .cap span{font:800 clamp(18px,1.8vw,24px)/1 var(--disp);font-stretch:85%;color:var(--acc2);white-space:nowrap}
-.spit .cap em{font-style:normal;font-size:13.5px;color:var(--mute)}
-.spit .hint{position:absolute;left:max(4.5vw,20px);top:100px;font-size:13px;font-weight:700;color:var(--mute);display:flex;gap:10px;align-items:center}
-.spit .hint::before{content:"";width:28px;height:1.5px;background:var(--acc2)}
-.spit .prog{position:absolute;right:max(4.5vw,20px);top:100px;font:700 13px var(--body);color:var(--mute);font-variant-numeric:tabular-nums}
-@media(max-width:700px){.spit{height:400vh}.spitT{font-size:19vw}.spit .cap em{display:none}.spit .cap div{padding:10px 18px}}
+.turn{position:relative;background:radial-gradient(70% 55% at 50% 46%,#22160f 0%,var(--bg) 72%)}
+.turn .stage{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:70px}
+.turn .head{text-align:center;margin-bottom:clamp(10px,2.5vh,26px)}
+.turn .head .eyebrow{margin-bottom:8px}
+.turn .head h2{font-size:clamp(34px,4vw,60px)}
+.view{position:relative;width:100%;height:var(--h);perspective:1100px;perspective-origin:50% 10%}
+.carousel{position:absolute;left:50%;top:0;width:0;height:100%;transform-style:preserve-3d;will-change:transform}
+.plate2{position:absolute;top:0;border-radius:18px;overflow:hidden;background:#1d1512;-webkit-box-reflect:below 10px linear-gradient(transparent 72%,rgba(255,255,255,.16))}
+.plate2 img{width:100%;height:100%;object-fit:cover;display:block}
+.plate2 i{position:absolute;inset:0;background:#0b0807;pointer-events:none}
+.floor{position:absolute;left:50%;bottom:-6vh;width:min(110vw,1300px);height:22vh;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(224,96,47,.18),transparent);pointer-events:none}
+.label{position:relative;text-align:center;margin-top:clamp(28px,5vh,54px);min-height:120px}
+.label .nm{display:block;overflow:hidden;font:800 clamp(40px,5.6vw,88px)/1 var(--disp);font-stretch:74%;text-transform:uppercase;white-space:nowrap;padding:.06em 0}
+.label .nm span{display:inline-block}
+.label .row2{display:flex;justify-content:center;align-items:baseline;gap:16px;margin-top:10px;font-size:15px;color:var(--mute)}
+.label .row2 b{font:800 22px/1 var(--disp);font-stretch:85%;color:var(--acc2)}
+.dots{position:absolute;right:max(4.5vw,20px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px}
+.dots i{width:6px;height:6px;border-radius:50%;background:rgba(243,234,223,.22);transition:background .3s,transform .3s}
+.dots i.on{background:var(--acc2);transform:scale(1.5)}
+@media(max-width:700px){.label .row2 em{display:none}.dots{display:none}.turn .stage{padding-top:60px}}
 </style>
-<section class="spit" id="gerichte" aria-label="Unsere Gerichte als sich drehender Spieß aus Fotos">
+<section class="turn" id="gerichte" aria-label="Unsere Lieblingsgerichte">
   <div class="stage">
-    <div class="heat"></div>
-    <div class="scene" id="scene">
-      <div class="body" id="body"><div class="rod" id="rod"></div></div>
-      <h2 class="spitT" id="spitT"><small>Unsere Lieblinge</small>Frisch<br>vom Spieß</h2>
-    </div>
-    <p class="spitT front" id="spitF" aria-hidden="true"><small>Unsere Lieblinge</small>Frisch<br>vom Spieß</p>
-    <p class="hint">Scrollen dreht den Spieß</p>
-    <p class="prog" id="sprog">000°</p>
-    <div class="cap" aria-live="polite"><div><b id="capN">Amors Teller</b><span id="capP">16,00 €</span><em id="capD"></em></div></div>
+    <div class="head"><p class="eyebrow">Unsere Lieblinge</p><h2>Signature-Gerichte</h2></div>
+    <div class="view" id="view"><div class="floor"></div><div class="carousel" id="car"></div></div>
+    <div class="label" aria-live="polite"><span class="nm" id="nm"></span><div class="row2"><b id="pr"></b><em id="ds" style="font-style:normal"></em></div></div>
+    <div class="dots" id="dots"></div>
   </div>
 </section>
 
@@ -306,7 +288,6 @@ h2{font-size:clamp(44px,6.2vw,96px)}
 .cat .btn.acc{background:var(--acc);border-color:var(--acc);color:#fff}
 .cat .pics{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .cat .pics .media{aspect-ratio:3/4;border-radius:20px}
-.cat .pics .media:first-child{transform:translateY(40px)}
 .cat .note{font-size:13px;color:#7a665a;margin-top:16px}
 @media(max-width:900px){.cat .grid{grid-template-columns:1fr}.cat .pics{order:-1}}
 </style>
@@ -560,51 +541,40 @@ const REVIEWS=[
 const dow=(new Date().getDay()+6)%7;
 function st(){const d=new Date(),i=(d.getDay()+6)%7,h=d.getHours()+d.getMinutes()/60,[,o,c]=HOURS[i];return{open:h>=o&&h<c,o,c,i,before:h<o}}
 function paint(){const s=st(),p=$("#pill");p.classList.toggle("on",s.open);
- const t=s.open?`Geöffnet bis ${s.c} Uhr`:s.before?`Öffnet heute um ${s.o} Uhr`:`Morgen ab ${HOURS[(s.i+1)%7][1]} Uhr`;p.querySelector("span").textContent=t;$("#heroHours").textContent=s.open?"Jetzt geöffnet":"Täglich geöffnet"}
+ const t=s.open?`Geöffnet bis ${s.c} Uhr`:s.before?`Öffnet heute um ${s.o} Uhr`:`Morgen ab ${HOURS[(s.i+1)%7][1]} Uhr`;p.querySelector("span").textContent=t;}
 paint();setInterval(paint,60000);
 $("#hours").innerHTML=HOURS.map((h,i)=>`<tr class="${i===dow?"today":""}"><td>${h[0]}${i===dow?" (heute)":""}</td><td>${h[1]}:00 – ${h[2]}:00 Uhr</td></tr>`).join("");
 
 /* Signature */
-/* ---------- 3D-Spieß aus Fotos ---------- */
-const RINGS=[
- ["staff","salad","f65","f70","counter","salad2","f74","hero","terrace","f43"],
- DISHES.map(d=>d[0]),
- ["salad2","f74","f65","staff","f70","salad","counter","f43","hero","teller"]
-];
-const scene=$("#scene"),cards=[];let rings=[];
-function buildSpit(){
- const body=$("#body");body.querySelectorAll(".ring").forEach(r=>r.remove());cards.length=0;rings=[];
+/* ---------- 3D-Drehteller ---------- */
+const TD=DISHES.slice(0,8),NT=TD.length,STEP=360/NT;
+const car=$("#car"),view=$("#view"),turn=$(".turn");let TR=0,plates=[];
+turn.style.height=(NT*60+60)+"vh";
+$("#dots").innerHTML=TD.map(()=>"<i></i>").join("");
+function buildTurn(){
  const vw=innerWidth,vh=innerHeight,small=vw<700;
- const R0=small?Math.min(vw*.4,190):Math.min(vw*.19,vh*.4,340);
- const ch=small?vh*.15:vh*.17,gap=ch*.09;
- RINGS.forEach((list0,k)=>{const n=14,list=Array.from({length:n},(_,i)=>list0[i%list0.length]),r=R0*(1-.13*k),cw=2*Math.PI*r/n*.9,y=(k-1)*(ch+gap);
-  const ring=document.createElement("div");ring.className="ring";ring.style.transform=`translateY(${y}px)`;
-  list.forEach((img,i)=>{const c=document.createElement("div");c.className="card";
-   c.style.cssText=`width:${cw}px;height:${ch}px;left:${-cw/2}px;top:${-ch/2}px;transform:rotateY(${i*360/n}deg) translateZ(${r}px)`;
-   c.innerHTML=`<img src="img/${img}.jpg" alt="" loading="eager" decoding="async"><i></i>`;ring.appendChild(c);cards.push({el:c.lastChild,k,a:i*360/n,i})});
-  body.appendChild(ring);rings.push({el:ring,y,r,n})});
- const top=rings[0].y-ch/2-40,bot=rings[2].y+ch/2+60;const rod=$("#rod");rod.style.top=top+"px";rod.style.height=(bot-top)+"px";
+ const h=small?Math.min(vh*.42,vw*1.05):Math.min(vh*.46,520),w=h*.78;
+ TR=w/(2*Math.tan(Math.PI/NT))*1.18;
+ view.style.setProperty("--h",h+"px");
+ car.innerHTML=TD.map((d,i)=>`<div class="plate2" style="width:${w}px;height:${h}px;left:${-w/2}px;transform:rotateY(${i*STEP}deg) translateZ(${TR}px)"><img src="img/${d[0]}.jpg" alt="${esc(d[1])}"><i></i></div>`).join("");
+ plates=$$("#car i");
 }
-buildSpit();
-const spT=$("#spitT"),spF=$("#spitF");
-let spRot=0,spTarget=0,spIdle=0,spScale=.75,spScaleT=.75,lastCap=-1,spOn=false;
-new IntersectionObserver(e=>{spOn=e[0].isIntersecting},{rootMargin:"100px"}).observe($(".spit"));
-function spitFrame(t){
- if(spOn){spIdle+=.06;spRot+=(spTarget-spRot)*.08;spScale+=(spScaleT-spScale)*.08;
-  const rot=spRot+spIdle;
-  scene.style.transform=`translate(-50%,-50%) scale(${spScale})`;
-  rings.forEach((r,k)=>r.el.style.transform=`translateY(${r.y}px) rotateY(${-rot*(1+k*.06)}deg)`);
-  let best=1e9,bi=0;
-  for(const c of cards){let a=((c.a-rot*(1+c.k*.06))%360+540)%360-180;const f=Math.cos(a*Math.PI/180);
-   c.el.style.opacity=(f>0?(1-f)*.55:.55+(-f)*.35).toFixed(3);
-   if(c.k===1&&Math.abs(a)<best){best=Math.abs(a);bi=c.i%DISHES.length}}
-  if(bi!==lastCap){lastCap=bi;const d=DISHES[bi];$("#capN").textContent=d[1];$("#capP").textContent=d[2];$("#capD").textContent=d[3]}
-  {const b=spT.getBoundingClientRect(),st=spF.parentNode.getBoundingClientRect(),kx=b.width/spF.offsetWidth,ky=b.height/spF.offsetHeight;spF.style.transform=`translate(${b.left-st.left}px,${b.top-st.top}px) scale(${kx},${ky})`}
-  $("#sprog").textContent=String(Math.round(((rot%360)+360)%360)).padStart(3,"0")+"°";
- }
- requestAnimationFrame(spitFrame)}
-requestAnimationFrame(spitFrame);
-let rsz;addEventListener("resize",()=>{clearTimeout(rsz);rsz=setTimeout(buildSpit,200)});
+buildTurn();
+let tRot=0,tTarget=0,tilt=0,tiltT=0,cur2=-1,tOn=false;
+new IntersectionObserver(e=>{tOn=e[0].isIntersecting},{rootMargin:"100px"}).observe(turn);
+view.addEventListener("pointermove",e=>{tiltT=((e.clientX/innerWidth)-.5)*10});view.addEventListener("pointerleave",()=>tiltT=0);
+function setLabel(i){const d=TD[i],nm=$("#nm");
+ nm.innerHTML=[...d[1]].map(c=>`<span>${c===" "?"&nbsp;":esc(c)}</span>`).join("");$("#pr").textContent=d[2];$("#ds").textContent=d[3];
+ $$("#dots i").forEach((x,k)=>x.classList.toggle("on",k===i));
+ if(window.gsap&&!RM)gsap.fromTo("#nm span",{yPercent:110},{yPercent:0,duration:.7,ease:"power4.out",stagger:.025})}
+function turnFrame(){
+ if(tOn){tRot+=(tTarget-tRot)*.085;tilt+=(tiltT-tilt)*.06;
+  car.style.transform=`translateZ(${-TR}px) rotateX(-7deg) rotateY(${-tRot+tilt}deg)`;
+  plates.forEach((p,i)=>{let a=((i*STEP-tRot)%360+540)%360-180;const f=Math.cos(a*Math.PI/180);p.style.opacity=(f>.985?0:f<0?.82+(-f)*.1:Math.min(.8,(1-f)*1.1)).toFixed(3)});
+  const idx=((Math.round(tRot/STEP)%NT)+NT)%NT;if(idx!==cur2){cur2=idx;setLabel(idx)}}
+ requestAnimationFrame(turnFrame)}
+requestAnimationFrame(turnFrame);
+let rsz;addEventListener("resize",()=>{clearTimeout(rsz);rsz=setTimeout(buildTurn,200)});
 
 /* Speisekarte */
 const cats=Object.keys(MENU);let cur=cats[0];
@@ -656,10 +626,10 @@ else{
   lenis.on("scroll",e=>{const n=$("#nav");n.classList.toggle("solid",e.scroll>30);n.classList.toggle("hide",e.direction===1&&e.scroll>innerHeight*.8&&!sh.classList.contains("open"))});}
  // Hero
  const h=gsap.timeline({delay:.15});
- h.fromTo("#heroMedia",{clipPath:"inset(100% 0% 0% 0% round 26px)"},{clipPath:"inset(0% 0% 0% 0% round 26px)",duration:1.5,ease:"power4.inOut"},0).to("#heroMedia img",{scale:1,duration:2.2,ease:"power3.out"},.2).from(".hero .badge",{y:30,opacity:0,duration:1,ease:"power3.out"},1.1)
+ h.fromTo("#heroMedia",{clipPath:"inset(100% 0% 0% 0% round 26px)"},{clipPath:"inset(0% 0% 0% 0% round 26px)",duration:1.5,ease:"power4.inOut"},0).to("#heroMedia img",{scale:1,duration:2.2,ease:"power3.out"},.2)
   .from(".hero h1 .ln>span",{yPercent:110,duration:1.2,ease:"power4.out",stagger:.1},.2)
   .from(".hero .slogan",{opacity:0,duration:.06,repeat:6,yoyo:true},.7)
-  .from(".hero .lead,.hero .ctas,.hero .facts",{y:24,opacity:0,duration:1,ease:"power3.out",stagger:.08},.6);
+  .from(".hero .lead,.hero .ctas",{y:24,opacity:0,duration:1,ease:"power3.out",stagger:.08},.6);
  gsap.to("#heroMedia img",{yPercent:8,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}});
  // Überschriften
  $$("h2").forEach(el=>gsap.from(el.querySelectorAll(".ln>span"),{yPercent:110,duration:1.1,ease:"power4.out",stagger:.08,scrollTrigger:{trigger:el,start:"top 88%"}}));
@@ -671,9 +641,9 @@ else{
   gsap.fromTo(m,{clipPath:"inset(12% 6% 12% 6% round 22px)"},{clipPath:"inset(0% 0% 0% 0% round 22px)",duration:1.4,ease:"power3.out",scrollTrigger:{trigger:m,start:"top 88%"}});
   gsap.fromTo(img,{scale:1.18,yPercent:-4},{scale:1.04,yPercent:4,ease:"none",scrollTrigger:{trigger:m,start:"top bottom",end:"bottom top",scrub:true}})});
  gsap.from(".pillars>div",{y:30,opacity:0,duration:1,stagger:.1,ease:"power3.out",scrollTrigger:{trigger:".pillars",start:"top 85%"}});
- // 3D-Spieß: Scroll dreht
- ScrollTrigger.create({trigger:".spit",start:"top top",end:"bottom bottom",onUpdate:x=>{spTarget=x.progress*620;spScaleT=.78+Math.min(1,x.progress*4)*.22}});
- gsap.from("#spitT,#spitF",{opacity:0,duration:1.2,ease:"power3.out",scrollTrigger:{trigger:".spit",start:"top 60%"}});
+ // Drehteller: Scroll dreht, mit kurzer Pause bei jedem Gericht
+ ScrollTrigger.create({trigger:".turn",start:"top top",end:"bottom bottom",onUpdate:x=>{const seg=x.progress*(NT-1),i=Math.floor(seg),f=seg-i,e=f<.3?0:f>.7?1:(t=>t*t*(3-2*t))((f-.3)/.4);tTarget=(i+e)*STEP}});
+ gsap.from(".turn .head,.view",{opacity:0,y:40,duration:1.1,ease:"power3.out",stagger:.1,scrollTrigger:{trigger:".turn",start:"top 70%"}});
  // Steak
  gsap.fromTo(".steak .bg",{yPercent:-6},{yPercent:6,ease:"none",scrollTrigger:{trigger:".steak",start:"top bottom",end:"bottom top",scrub:true}});
  gsap.from(".cd div",{y:20,opacity:0,stagger:.08,duration:.8,ease:"power3.out",scrollTrigger:{trigger:".cd",start:"top 85%"}});
