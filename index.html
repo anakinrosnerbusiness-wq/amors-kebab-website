@@ -71,8 +71,10 @@ h2{font-size:clamp(44px,6.2vw,96px)}
 .sheet.open{opacity:1;visibility:visible}
 .sheet a{font:800 clamp(40px,10vw,64px)/1.08 var(--disp);font-stretch:72%;text-transform:uppercase;text-decoration:none}
 .sheet p{color:var(--mute);margin-top:24px}
-@media(max-width:1140px){.nav ul{display:none}.burger{display:block}.nav .btn{display:none}}
-@media(max-width:480px){.open-pill span{display:none}.brand b{font-size:18px}}
+.ncall{display:none;width:46px;height:46px;border-radius:50%;background:var(--acc);color:#fff;place-items:center;flex:none}
+.ncall svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:1140px){.nav ul{display:none}.burger{display:block}.nav .btn{display:none}.ncall{display:grid}}
+@media(max-width:760px){.open-pill{display:none}.nav .wrap{gap:10px;height:68px}.brand img{width:42px}.brand b{font-size:18px}}
 </style>
 <header class="nav" id="nav">
   <div class="wrap">
@@ -87,6 +89,7 @@ h2{font-size:clamp(44px,6.2vw,96px)}
     </ul>
     <span class="open-pill" id="pill"><i></i><span>Öffnungszeiten</span></span>
     <a class="btn acc" href="tel:+4915206768998">Vorbestellen</a>
+    <a class="ncall" href="tel:+4915206768998" aria-label="Anrufen: 01520 6768998"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a>
     <button class="burger" id="burger" aria-label="Menü" aria-expanded="false" aria-controls="sheet"><span></span><span></span></button>
   </div>
 </header>
@@ -111,6 +114,12 @@ h2{font-size:clamp(44px,6.2vw,96px)}
 .hero h1{position:relative;z-index:2;font-size:clamp(44px,6vw,92px);line-height:.92;margin-top:6px}
 .hero p.lead{position:relative;z-index:2;max-width:520px;margin:16px auto 26px;font-size:clamp(16.5px,1.3vw,19px);color:#e2d6c8}
 .hero .ctas{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.hero .hinfo{position:relative;z-index:2;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px;margin-top:22px;font-size:13.5px;font-weight:600;color:#cbbcad}
+.hinfo a{text-decoration:none}.hinfo a:hover{color:var(--ink)}.hinfo b{color:var(--acc2)}
+.hinfo span{display:inline-flex;align-items:center;gap:7px}.hinfo i{width:7px;height:7px;border-radius:50%;background:#6d625a}.hinfo .on i{background:#57d26b;box-shadow:0 0 0 3px rgba(87,210,107,.18)}
+@media(max-width:760px){.hero{min-height:0;padding:96px 20px 48px}.hero .logo{width:min(54vw,230px)}.hero .slogan{font-size:28px;margin-top:10px}.hero h1{font-size:46px}.hero p.lead{font-size:16px;margin:12px auto 22px;max-width:340px}
+ .hero .ctas{display:grid;grid-template-columns:1.4fr 1fr;width:100%;max-width:360px;gap:10px}.hero .ctas .btn{padding:0 14px}
+ .hero .hinfo{gap:6px 16px;font-size:13px;max-width:340px}}
 @media(max-height:760px) and (min-width:900px){.hero .logo{width:min(38vh,330px)}.hero h1{font-size:clamp(40px,5vw,72px)}}
 </style>
 <section class="hero" id="top">
@@ -120,7 +129,8 @@ h2{font-size:clamp(44px,6.2vw,96px)}
   <p class="slogan neon">Liebe auf den ersten Biss</p>
   <h1><span class="ln"><span>Döner mit Liebe.</span></span></h1>
   <p class="lead">Frisch vom Spieß, mit Grillgemüse und hausgemachten Soßen. Direkt an der B1 in Heyrothsberge.</p>
-  <div class="ctas"><a class="btn acc" href="#karte">Speisekarte ansehen</a><a class="btn" href="#besuch">Anfahrt</a></div>
+  <div class="ctas"><a class="btn acc" href="#karte">Speisekarte ansehen</a><a class="btn" href="tel:+4915206768998">Anrufen</a></div>
+  <div class="hinfo"><a href="#stimmen"><b>★ 4,9</b> Google</a><span id="hstat"><i></i>Täglich bis 21 Uhr</span><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Amor%27s+Kebab+K%C3%B6nigsborner+Str.+1+39175+Biederitz" target="_blank" rel="noopener"><span class="dsk">Königsborner Str. 1</span><span class="mob">Route</span> ↗</a></div>
 </section>
 
 <!-- ============ INTRO ============ -->
@@ -136,7 +146,7 @@ h2{font-size:clamp(44px,6.2vw,96px)}
 .pillars h3{font-size:clamp(26px,2.4vw,34px);margin-bottom:10px}
 .pillars p{margin:0;color:var(--mute);font-size:15.5px;max-width:360px}
 .pillars span{display:block;font:700 13px var(--body);color:var(--acc2);margin-bottom:14px}
-@media(max-width:800px){.duo{gap:10px}.pillars{grid-template-columns:1fr;gap:30px}}
+@media(max-width:800px){.duo{gap:10px}.pillars{display:none}.cap{left:10px;bottom:10px;font-size:12px}}
 </style>
 <section class="intro" id="haltung">
   <div class="wrap">
@@ -181,7 +191,9 @@ h2{font-size:clamp(44px,6.2vw,96px)}
 .menu{padding:clamp(64px,7vw,104px) 0}
 .menu .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.7fr);gap:40px;align-items:end;margin-bottom:40px}
 .menu .top p{margin:0;color:var(--mute)}
-.tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin-bottom:10px;position:sticky;top:78px;z-index:5;background:var(--bg);padding-top:10px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin-bottom:10px;position:sticky;top:78px;z-index:5;background:var(--bg);padding-top:10px;transition:top .7s var(--ease)}
+.nav.hide~.menu .tabs{top:0}
+.mi .th{display:none}
 .tabs button{position:relative;min-height:50px;padding:0 18px;background:none;border:0;color:var(--mute);font:700 15px var(--body);cursor:pointer;transition:color .25s}
 .tabs button::after{content:"";position:absolute;left:14px;right:14px;bottom:-1px;height:2px;background:var(--acc);transform:scaleX(0);transition:transform .4s var(--ease)}
 .tabs button[aria-selected=true]{color:var(--ink)}
@@ -205,12 +217,18 @@ h2{font-size:clamp(44px,6.2vw,96px)}
 .peek.on{opacity:1;transform:scale(1)}
 .peek img{width:100%;height:100%;object-fit:cover}
 @media(max-width:860px){.menu .top{grid-template-columns:1fr}.mlist{grid-template-columns:1fr}.tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1*max(4.5vw,20px));padding-inline:max(4.5vw,20px)}.tabs button{flex:none}.peek{display:none}}
+@media(max-width:760px){.tabs{top:68px}.nav.hide~.menu .tabs{top:0}.tabs button{min-height:46px;padding:0 14px}
+ .mi{padding:16px 0;gap:2px 14px}.mi b{font-size:19px}.mi .p{font-size:19px}.mi .d{font-size:14px}
+ .mi[data-img]{grid-template-columns:64px minmax(0,1fr) auto;align-items:center}.mi[data-img] b::after{display:none}
+ .mi .th{display:block;grid-row:span 2;width:64px;height:64px;border-radius:12px;object-fit:cover}
+ .mi[data-img] .d{grid-column:2/4}.mi[data-img] b{align-self:end}.mi[data-img] .p{align-self:end}
+ .fine{gap:6px 20px;font-size:12.5px}}
 </style>
 <section class="menu" id="karte">
   <div class="wrap">
     <div class="top">
       <div><p class="eyebrow">Speisekarte</p><h2><span class="ln"><span>Was darf's</span></span><span class="ln"><span>heute sein?</span></span></h2></div>
-      <p>Alle Preise laut unserer aktuellen Karte. Bei den Döner-Gerichten wählst du zwischen Kalb und Hähnchen. Gerichte mit Punkt zeigen beim Darüberfahren ein Foto.</p>
+      <p>Alle Preise laut unserer aktuellen Karte. Bei den Döner-Gerichten wählst du zwischen Kalb und Hähnchen. <span class="dsk">Gerichte mit Punkt zeigen beim Darüberfahren ein Foto.</span></p>
     </div>
     <div class="tabs" role="tablist" id="tabs" aria-label="Kategorien"></div>
     <p class="mnote" id="mnote"></p>
@@ -235,12 +253,12 @@ h2{font-size:clamp(44px,6.2vw,96px)}
 .cd div{min-width:64px}
 .cd b{display:block;font:800 clamp(44px,5vw,68px)/1 var(--disp);font-stretch:80%;font-variant-numeric:tabular-nums}
 .cd small{font-size:12px;font-weight:700;color:var(--mute)}
-.cdl{font-size:13px;font-weight:700;color:var(--acc2);margin-bottom:-14px}
+.cdl{font-size:13px;font-weight:700;color:var(--acc2);margin:0 0 12px}
 .sprices{display:flex;flex-wrap:wrap;gap:12px 36px;margin-bottom:30px}
 .sprices div{font-size:14px;color:var(--mute)}
 .sprices b{display:block;font:800 30px/1 var(--disp);font-stretch:85%;color:var(--ink)}
 .steak .src{font-size:12.5px;color:#857669;margin-top:18px}
-@media(max-width:700px){.steak .bg{left:0}.steak::before{background:linear-gradient(180deg,rgba(16,12,11,.55),rgba(16,12,11,.92) 45%)}.cd{gap:16px}}
+@media(max-width:700px){.steak .bg{left:0}.steak::before{background:linear-gradient(180deg,rgba(16,12,11,.55),rgba(16,12,11,.92) 45%)}.cd{gap:16px;justify-content:space-between}.cd div{min-width:0}.steak{min-height:0}.steak .lead{font-size:16.5px;margin:18px 0 24px}.steak h2{font-size:54px}}
 </style>
 <section class="steak" id="steak">
   <div class="bg"><img src="img/steak.jpg" alt="" loading="lazy"></div>
@@ -318,6 +336,7 @@ h2{font-size:clamp(44px,6.2vw,96px)}
 .tl b{display:block;font:800 26px/1 var(--disp);font-stretch:85%;color:var(--acc2);margin-bottom:10px}
 .tl p{margin:0;font-size:14.5px;color:var(--mute)}
 @media(max-width:900px){.story .grid{grid-template-columns:1fr}.tl{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.compare .tg{top:12px;font-size:12px;padding:6px 11px}.compare .tg[style*=left]{left:12px!important}.compare .tg[style*=right]{right:12px!important}.compare .handle::after{width:40px;height:40px}.story .lead{font-size:16.5px}.tl{gap:20px 16px}.tl b{font-size:22px}.tl p{font-size:13.5px}}
 </style>
 <section class="story" id="uns">
   <div class="wrap">
@@ -325,7 +344,7 @@ h2{font-size:clamp(44px,6.2vw,96px)}
       <div class="compare" id="cmp" style="--x:50%">
         <img src="img/wagon.jpg" alt="Der frühere Imbisswagen Orient Imbiss an der B1" loading="lazy">
         <img class="after" src="img/terrace.jpg" alt="Das neue Restaurant Amor's Kebab mit Terrasse" loading="lazy">
-        <span class="tg" style="left:16px">Früher: der Imbisswagen</span><span class="tg" style="right:16px">Heute: Amor's Kebab</span>
+        <span class="tg" style="left:16px">Früher<span class="dsk">: der Imbisswagen</span></span><span class="tg" style="right:16px">Heute<span class="dsk">: Amor's Kebab</span></span>
         <div class="handle"></div>
         <input type="range" min="0" max="100" value="50" aria-label="Vorher-Nachher-Vergleich verschieben" id="cmpr">
       </div>
@@ -352,7 +371,7 @@ h2{font-size:clamp(44px,6.2vw,96px)}
 .rev .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:30px;margin-bottom:clamp(36px,4vw,60px)}
 .rev h2{font-size:clamp(46px,6.4vw,104px)}
 .score{display:flex;align-items:center;gap:22px}
-.score .big{font:800 clamp(90px,10vw,150px)/.8 var(--disp);font-stretch:78%}
+.score .big{font:800 clamp(90px,10vw,150px)/.8 var(--disp);font-stretch:78%;flex:none;min-width:max-content}
 .score .st{display:block;color:var(--acc2);font-size:24px;letter-spacing:4px}
 .score small{display:block;color:var(--mute);font-size:16px;margin:6px 0 16px}
 .gbtn{display:inline-flex;align-items:center;gap:12px;min-height:54px;padding:0 24px;border-radius:999px;border:1px solid rgba(243,234,223,.5);color:var(--ink);text-decoration:none;font:700 16px var(--body);transition:background .3s,color .3s}
@@ -370,7 +389,12 @@ h2{font-size:clamp(44px,6.2vw,96px)}
 .rc .who small{color:var(--mute);font-size:14px}
 .rc .who:hover b{color:var(--acc2)}
 .rc .st{color:var(--acc2);letter-spacing:3px;font-size:18px;white-space:nowrap}
-@media(max-width:640px){.rc{width:82vw}.score{gap:16px}.rc .st{font-size:15px;letter-spacing:2px}}
+@media(max-width:760px){.rev .top{gap:24px}.score{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:6px 16px;width:100%}.score>div{display:contents}
+ .score .big{font-size:84px;grid-row:span 2}.score .st{font-size:20px;letter-spacing:3px;align-self:end}.score small{margin:0;font-size:14.5px;align-self:start}
+ .gbtn{grid-column:1/-1;justify-content:center;margin-top:14px;font-size:15px;min-height:52px}
+ .mqw{-webkit-mask-image:none;mask-image:none;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 20px;scroll-padding:0 20px}.mqw::-webkit-scrollbar{display:none}
+ .mqr{gap:12px;transform:none!important}.mqr [aria-hidden=true]{display:none}.mqr::after{content:"";flex:none;width:8px}
+ .rc{width:84vw;max-width:360px;min-height:0;gap:22px;padding:22px;scroll-snap-align:start;border-radius:20px}.rc p{font-size:16.5px}.rc .av{width:42px;height:42px}.rc .who b{font-size:15.5px}.rc .who small{font-size:13px}.rc .st{font-size:14px;letter-spacing:1px}}
 </style>
 <section class="rev" id="stimmen">
   <div class="wrap top">
@@ -460,7 +484,7 @@ h2{font-size:clamp(44px,6.2vw,96px)}
       <p class="eyebrow">Komm vorbei</p>
       <h2><span class="ln"><span>Direkt an</span></span><span class="ln"><span>der B1</span></span></h2>
       <p class="addr">Königsborner Str. 1<br>39175 Biederitz</p>
-      <p class="sub">Ortsteil Heyrothsberge · Vorbestellen: <a href="tel:+4915206768998">01520 6768998</a></p>
+      <p class="sub">Ortsteil Heyrothsberge · Vorbestellen: <a href="tel:+4915206768998" style="white-space:nowrap">01520 6768998</a></p>
       <table class="hours" id="hours" aria-label="Öffnungszeiten"></table>
       <p class="seo">Amor's Kebab liegt im Ortsteil Heyrothsberge der Gemeinde Biederitz, direkt an der B1 zwischen Magdeburg und Burg. Aus Magdeburg sind es nur wenige Minuten, und auch von der A2 ist es kein großer Umweg. Wer in Biederitz, Gerwisch, Königsborn oder Magdeburg-Ost einen frischen Döner sucht, findet bei uns Döner, Dürüm, Lahmacun, Pizza, Burger und Pasta, zum Mitnehmen oder vor Ort.</p>
       <ul class="vf"><li>Kostenlose Parkplätze</li><li>Barrierefrei</li><li>Terrasse</li><li>Zum Mitnehmen</li><li>Kein Lieferdienst</li></ul>
@@ -504,22 +528,15 @@ h2{font-size:clamp(44px,6.2vw,96px)}
 </footer>
 
 <style>
-.mbar{display:none}
-@media(max-width:760px){
- .mbar{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:60;display:grid;grid-template-columns:repeat(4,1fr);background:rgba(24,18,16,.9);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:20px;box-shadow:0 16px 40px rgba(0,0,0,.5);transition:transform .5s var(--ease)}
- .mbar.away{transform:translateY(140%)}
- .mbar a{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px 9px;text-decoration:none;font-size:11.5px;font-weight:700;color:#e7dccf}
- .mbar a svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
- .mbar a.hot{color:#fff;background:var(--acc);border-radius:14px;margin:5px}
- body{padding-bottom:84px}
-}
+.mob,.hinfo .mob{display:none}
+@media(max-width:760px){.dsk,.hinfo .dsk{display:none}.mob,.hinfo .mob{display:inline}
+ .visit .ctas{display:grid;grid-template-columns:1fr 1fr;gap:10px}.visit .ctas .btn.acc{grid-column:1/-1}
+ .intro,.sig,.menu,.steak,.cat,.story,.rev,.press,.faq,.visit{padding-top:56px!important;padding-bottom:56px!important}
+ h2,.rev h2,.cat h2{font-size:44px}.eyebrow{margin-bottom:14px}.intro .big{font-size:26px}
+ .sig .head{margin-bottom:22px}.sig .head>p{font-size:14.5px}.sgrid{gap:14px 10px}.sd .media{border-radius:14px}.sd .meta{flex-direction:column;gap:4px;margin-top:9px}.sd h3{font-size:18px}.sd .pr{font-size:16px}
+ .menu .top{gap:14px;margin-bottom:24px}.menu .top p{font-size:15px}
+ html{scroll-padding-top:70px}}
 </style>
-<nav class="mbar" id="mbar" aria-label="Schnellzugriff">
-  <a href="#karte"><svg viewBox="0 0 24 24"><path d="M4 4h12a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>Karte</a>
-  <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Amor%27s+Kebab+K%C3%B6nigsborner+Str.+1+39175+Biederitz" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Route</a>
-  <a href="#faq"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="mbarOpen">Infos</span></a>
-  <a class="hot" href="tel:+4915206768998"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Anrufen</a>
-</nav>
 <script>/*!
  * GSAP 3.12.5
  * https://gsap.com
@@ -608,7 +625,7 @@ const REVIEWS=[
 const dow=(new Date().getDay()+6)%7;
 function st(){const d=new Date(),i=(d.getDay()+6)%7,h=d.getHours()+d.getMinutes()/60,[,o,c]=HOURS[i];return{open:h>=o&&h<c,o,c,i,before:h<o}}
 function paint(){const s=st(),p=$("#pill");p.classList.toggle("on",s.open);
- const t=s.open?`Geöffnet bis ${s.c} Uhr`:s.before?`Öffnet heute um ${s.o} Uhr`:`Morgen ab ${HOURS[(s.i+1)%7][1]} Uhr`;p.querySelector("span").textContent=t;}
+ const t=s.open?`Geöffnet bis ${s.c} Uhr`:s.before?`Öffnet heute um ${s.o} Uhr`:`Morgen ab ${HOURS[(s.i+1)%7][1]} Uhr`;p.querySelector("span").textContent=t;const h=$("#hstat");h.classList.toggle("on",s.open);h.lastChild.textContent=s.open?`Jetzt geöffnet bis ${s.c} Uhr`:t;}
 paint();setInterval(paint,60000);
 $("#hours").innerHTML=HOURS.map((h,i)=>`<tr class="${i===dow?"today":""}"><td>${h[0]}${i===dow?" (heute)":""}</td><td>${h[1]}:00 – ${h[2]}:00 Uhr</td></tr>`).join("");
 
@@ -643,7 +660,7 @@ const cats=Object.keys(MENU);let cur=cats[0];
 $("#tabs").innerHTML=cats.map(c=>`<button role="tab" aria-selected="${c===cur}">${esc(c)}</button>`).join("");
 const POP=new Set(["Döner","Amors Teller","Pizza Döner","Lahmacun"]);
 function render(anim){const m=MENU[cur];$("#mnote").textContent=m.note;
- $("#mlist").innerHTML=m.items.map(([n,d,p,al,v,img,menu])=>`<div class="mi"${img?` data-img="${img}"`:""}><b>${esc(n)}${al?`<sup>${esc(al)}</sup>`:""}${v==="v"?'<span class="v">veggie</span>':""}${POP.has(n)?'<span class="pop">Beliebt</span>':""}</b><span class="p">${esc(p)} €${menu?`<small>als Menü ${esc(menu)} €</small>`:""}</span>${d?`<span class="d">${esc(d)}</span>`:""}</div>`).join("");
+ $("#mlist").innerHTML=m.items.map(([n,d,p,al,v,img,menu])=>`<div class="mi"${img?` data-img="${img}"`:""}>${img?`<img class="th" src="img/${img}.jpg" alt="" loading="lazy">`:""}<b>${esc(n)}${al?`<sup>${esc(al)}</sup>`:""}${v==="v"?'<span class="v">veggie</span>':""}${POP.has(n)?'<span class="pop">Beliebt</span>':""}</b><span class="p">${esc(p)} €${menu?`<small>als Menü ${esc(menu)} €</small>`:""}</span>${d?`<span class="d">${esc(d)}</span>`:""}</div>`).join("");
  if(anim&&window.gsap&&!RM)gsap.from("#mlist .mi",{opacity:0,y:14,duration:.55,stagger:.025,ease:"power2.out"})}
 render(false);
 $("#tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.textContent===cur)return;cur=b.textContent;$$("#tabs button").forEach(x=>x.setAttribute("aria-selected",x===b));render(true)});
@@ -673,8 +690,9 @@ const mqr=$("#mqr");mqr.innerHTML=REVIEWS.map(card).join("")+REVIEWS.map(card).j
 {let x=0,v=.6,tv=.6,half=0;const mh=()=>half=mqr.scrollWidth/2;mh();addEventListener("resize",mh);
  mqr.addEventListener("pointerenter",()=>tv=0);mqr.addEventListener("pointerleave",()=>tv=.6);
  let mon=false;new IntersectionObserver(e=>{mon=e[0].isIntersecting}).observe(mqr);
- (function mloop(){if(mon&&!RM){v+=(tv-v)*.06;x-=v;if(-x>=half)x+=half;mqr.style.transform=`translateX(${x}px)`}requestAnimationFrame(mloop)})();
- let sx=0,sx0=0,drag=false;mqr.addEventListener("touchstart",e=>{drag=true;sx=e.touches[0].clientX;sx0=x;tv=0},{passive:true});
+ const MOB=matchMedia("(max-width:760px)");
+ (function mloop(){if(mon&&!RM&&!MOB.matches){v+=(tv-v)*.06;x-=v;if(-x>=half)x+=half;mqr.style.transform=`translateX(${x}px)`}requestAnimationFrame(mloop)})();
+ let sx=0,sx0=0,drag=false;mqr.addEventListener("touchstart",e=>{if(MOB.matches)return;drag=true;sx=e.touches[0].clientX;sx0=x;tv=0},{passive:true});
  mqr.addEventListener("touchmove",e=>{if(!drag)return;x=sx0+(e.touches[0].clientX-sx);if(-x>=half)x+=half;if(x>0)x-=half},{passive:true});
  mqr.addEventListener("touchend",()=>{drag=false;tv=.6});}
 
@@ -700,8 +718,6 @@ $("#mapload").addEventListener("click",()=>{try{if($("#mapremember").checked)loc
 try{if(localStorage.getItem("amors-maps")==="1")loadMap()}catch(e){}
 
 /* Schnellleiste auf dem Handy: offen/zu anzeigen, über dem Footer ausblenden */
-function mbarStatus(){const s=st();$("#mbarOpen").textContent=s.open?"Bis "+s.c+" Uhr":"Infos"}mbarStatus();setInterval(mbarStatus,60000);
-new IntersectionObserver(e=>{$("#mbar").classList.toggle("away",e[0].isIntersecting)}).observe($(".foot"));
 
 /* Mobilmenü */
 const bg=$("#burger"),sh=$("#sheet");let lenis=null;
