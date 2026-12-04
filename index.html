@@ -247,44 +247,44 @@ h2{font-size:clamp(44px,6.2vw,96px)}
 
 <!-- ============ CATERING ============ -->
 <style>
-.cat{padding:clamp(64px,7vw,104px) 0;background:var(--ink);color:#1b1310}
-.cat .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,6vw,90px);align-items:center}
-.cat .eyebrow{color:#b84a20}
-.cat .lead{font-size:18px;color:#4a3b33;margin:24px 0 32px;max-width:520px}
-.occ{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:34px}
-.occ span{font-size:14px;font-weight:700;padding:9px 16px;border-radius:99px;border:1px solid rgba(27,19,16,.18)}
-.offer{list-style:none;padding:0;margin:0 0 36px;display:grid;gap:0}
-.offer li{display:grid;grid-template-columns:44px 1fr;gap:4px 14px;padding:16px 0;border-top:1px solid rgba(27,19,16,.14)}
-.offer li:last-child{border-bottom:1px solid rgba(27,19,16,.14)}
-.offer i{grid-row:span 2;font:800 16px/1.6 var(--disp);font-style:normal;color:#b84a20}
-.offer b{font:800 20px/1.2 var(--disp);font-stretch:85%;text-transform:uppercase}
-.offer span{font-size:14.5px;color:#5c4a40}
+.cat{padding:clamp(56px,6vw,96px) 0;background:var(--ink);color:#1b1310}
+.cat .box{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,4.5vw,72px);align-items:center}
+.cat .pic{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:4/4.3;background:#d9cbb8}
+.cat .pic img{width:100%;height:100%;object-fit:cover}
+.cat .pic .tag{position:absolute;left:18px;bottom:18px;background:rgba(27,19,16,.78);color:var(--ink);backdrop-filter:blur(8px);font-size:13.5px;font-weight:700;padding:9px 14px;border-radius:99px}
+.cat .eyebrow{color:#b84a20;margin-bottom:16px}
+.cat h2{font-size:clamp(38px,4.2vw,64px)}
+.cat .lead{font-size:17.5px;color:#4a3b33;margin:18px 0 8px;max-width:520px}
+.cat .for{font-size:14.5px;color:#7a665a;margin:0 0 28px}
+.cat .for b{color:#1b1310;font-weight:700}
+.offer{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 30px;padding:0;list-style:none}
+.offer li{background:#fbf5ec;border:1px solid rgba(27,19,16,.1);border-radius:18px;padding:18px 16px}
+.offer i{display:block;font:800 14px/1 var(--disp);font-style:normal;color:#b84a20;margin-bottom:10px}
+.offer b{display:block;font:800 19px/1.15 var(--disp);font-stretch:85%;text-transform:uppercase;margin-bottom:6px}
+.offer span{font-size:13.5px;color:#5c4a40;line-height:1.45;display:block}
+.cat .ctas{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .cat .btn{border-color:#1b1310;color:#1b1310;background:transparent}
 .cat .btn:hover{background:#1b1310;color:var(--ink)}
 .cat .btn.acc{background:var(--acc);border-color:var(--acc);color:#fff}
-.cat .pics{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.cat .pics .media{aspect-ratio:3/4;border-radius:20px}
-.cat .note{font-size:13px;color:#7a665a;margin-top:16px}
-@media(max-width:900px){.cat .grid{grid-template-columns:1fr}.cat .pics{order:-1}}
+.cat .note{font-size:13px;color:#7a665a;margin:14px 0 0}
+@media(max-width:900px){.cat .box{grid-template-columns:1fr}.cat .pic{aspect-ratio:16/11}}
+@media(max-width:560px){.offer{grid-template-columns:1fr}.offer li{display:grid;grid-template-columns:36px 1fr;gap:2px 10px;padding:14px}.offer i{grid-row:span 2;margin:3px 0 0}}
 </style>
 <section class="cat" id="catering">
-  <div class="wrap grid">
+  <div class="wrap box">
+    <figure class="pic rv" style="margin:0"><img src="img/salad.jpg" alt="Frische Theke mit Salat, Paprika und Rotkohl bei Amor's Kebab" loading="lazy"><figcaption class="tag">Jeden Tag frisch</figcaption></figure>
     <div>
       <p class="eyebrow">Catering</p>
       <h2><span class="ln"><span>Amor's Kebab</span></span><span class="ln"><span>für deine Feier</span></span></h2>
-      <p class="lead">Geburtstag, Firmenfeier, Vereinsfest oder Hochzeit: Wir bringen den Geschmack von Amor's Kebab zu deinen Gästen. Sag uns, wie viele ihr seid, und wir stellen das passende Angebot zusammen.</p>
-      <div class="occ"><span>Geburtstage</span><span>Firmenfeiern</span><span>Vereinsfeste</span><span>Hochzeiten</span><span>Familienfeiern</span></div>
+      <p class="lead">Wir bringen den Geschmack von Amor's Kebab zu deinen Gästen. Sag uns, wie viele ihr seid, und wir stellen das passende Angebot zusammen.</p>
+      <p class="for">Für <b>Geburtstage, Firmenfeiern, Vereinsfeste, Hochzeiten</b> und Familienfeiern.</p>
       <ul class="offer">
-        <li><i>01</i><b>Döner-Platten</b><span>Fleisch nach Wahl, Brot, Salat und unsere hausgemachten Soßen</span></li>
-        <li><i>02</i><b>Pizza und Pasta</b><span>Für alle, die es lieber klassisch mögen</span></li>
+        <li><i>01</i><b>Döner-Platten</b><span>Fleisch nach Wahl, Brot, Salat und hausgemachte Soßen</span></li>
+        <li><i>02</i><b>Pizza &amp; Pasta</b><span>Für alle, die es lieber klassisch mögen</span></li>
         <li><i>03</i><b>Vegetarisch</b><span>Falafel, Halloumi und Grillgemüse</span></li>
       </ul>
-      <div style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn acc" href="tel:+4915206768998">Catering anfragen</a><a class="btn" href="#karte">Zur Speisekarte</a></div>
+      <div class="ctas"><a class="btn acc" href="tel:+4915206768998">Catering anfragen: 01520 6768998</a></div>
       <p class="note">Umfang, Preise und Abholung oder Lieferung besprechen wir am Telefon mit dir.</p>
-    </div>
-    <div class="pics">
-      <div class="media rv"><img src="img/teller.jpg" alt="Dönerteller mit Pommes und Salat" loading="lazy"></div>
-      <div class="media rv"><img src="img/f43.jpg" alt="Döner mit Grillgemüse, Rotkohl und Feta" loading="lazy"></div>
     </div>
   </div>
 </section>
@@ -619,7 +619,7 @@ else{
  gsap.fromTo(".steak .bg",{yPercent:-6},{yPercent:6,ease:"none",scrollTrigger:{trigger:".steak",start:"top bottom",end:"bottom top",scrub:true}});
  gsap.from(".cd div",{y:20,opacity:0,stagger:.08,duration:.8,ease:"power3.out",scrollTrigger:{trigger:".cd",start:"top 85%"}});
  // Catering
- gsap.from(".offer li,.occ span",{y:16,opacity:0,stagger:.05,duration:.7,ease:"power3.out",scrollTrigger:{trigger:".offer",start:"top 88%"}});
+ gsap.from(".offer li",{y:16,opacity:0,stagger:.05,duration:.7,ease:"power3.out",scrollTrigger:{trigger:".offer",start:"top 88%"}});
  // Vorher-Nachher: einmal anstoßen
  ScrollTrigger.create({trigger:cmp,start:"top 70%",once:true,onEnter:()=>{const o={x:50};gsap.timeline().to(o,{x:22,duration:1,ease:"power2.inOut",onUpdate:()=>cmp.style.setProperty("--x",o.x+"%")}).to(o,{x:50,duration:1.2,ease:"power2.inOut",onUpdate:()=>{cmp.style.setProperty("--x",o.x+"%");$("#cmpr").value=o.x}})}});
  gsap.from(".tl>div",{y:24,opacity:0,stagger:.1,duration:.9,ease:"power3.out",scrollTrigger:{trigger:".tl",start:"top 88%"}});
