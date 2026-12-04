@@ -92,54 +92,47 @@ h2{font-size:clamp(44px,6.2vw,96px)}
   <symbol id="mark" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#241713" stroke="#e7c9a2" stroke-width="1.6"/><path d="M32 52C20.5 43.5 14 38 14 29.5 14 23.5 18.6 19.8 23.6 19.8c3.7 0 6.6 2.3 8.4 5.2 1.8-2.9 4.7-5.2 8.4-5.2 5 0 9.6 3.7 9.6 9.7C50 38 43.5 43.5 32 52Z" fill="url(#mg)"/><path d="M18 30h28M20 36h24M24 42h16" stroke="#7a2913" stroke-width="1.8" stroke-linecap="round" opacity=".7"/><path d="M32 19c-4.6-4.4-1.2-8.2-2-12.6 4.6 2.6 8.2 7.2 5.4 11.6 1.8-1.6 2.6-3.4 2.8-5.2 2.6 3.8.2 7.6-2.6 8.2Z" fill="#f29a4a"/><path d="M11 54 53 12" stroke="#e7c9a2" stroke-width="2" stroke-linecap="round"/></symbol>
 </defs></svg>
 
-<!-- ============ HERO ============ -->
+<!-- ============ HERO: Glut ============ -->
 <style>
-.hero{position:relative;min-height:100svh;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(24px,4vw,64px);align-items:center;padding:110px max(4.5vw,20px) 50px;max-width:1440px;margin:0 auto}
-.hero .glow{position:absolute;right:-10%;top:10%;width:60vw;height:80vh;background:radial-gradient(closest-side,rgba(224,96,47,.16),transparent);pointer-events:none;z-index:0}
-.hero .copy{position:relative;z-index:2}
+.hero{position:relative;height:100svh;min-height:620px;overflow:hidden;background:#0d0908}
+.hero canvas,.hero .fallback{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero .fallback{object-fit:cover;object-position:50% 60%;opacity:0;transition:opacity .8s}
+.hero.nogl .fallback{opacity:.55}
+.hero .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(13,9,8,.55) 0%,rgba(13,9,8,0) 48%),linear-gradient(0deg,rgba(13,9,8,.7) 0%,rgba(13,9,8,0) 30%)}
+.hero .copy{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:0 max(4.5vw,20px) clamp(36px,8vh,80px);max-width:1440px;margin:0 auto;pointer-events:none}
+.hero .copy a{pointer-events:auto}
 .hero .slogan{font-size:clamp(28px,3vw,42px);display:inline-block;transform:rotate(-3deg);transform-origin:left;margin:0 0 4px}
-.hero h1{font-size:clamp(62px,8.2vw,136px);line-height:.88}
-.hero p.lead{max-width:480px;margin:28px 0 32px;font-size:clamp(16.5px,1.3vw,19px);color:#e2d6c8}
+.hero h1{font-size:clamp(62px,8.6vw,140px);line-height:.88;text-shadow:0 4px 40px rgba(0,0,0,.6)}
+.hero p.lead{max-width:440px;margin:22px 0 28px;font-size:clamp(16.5px,1.3vw,19px);color:#ece1d4;text-shadow:0 2px 18px rgba(0,0,0,.8)}
 .hero .ctas{display:flex;flex-wrap:wrap;gap:12px}
-.facts{display:flex;flex-wrap:wrap;gap:16px 44px;margin-top:44px;padding-top:24px;border-top:1px solid var(--line);font-size:13.5px;color:var(--mute)}
-.facts b{display:block;font:800 22px/1.1 var(--disp);font-stretch:85%;color:var(--ink);text-transform:uppercase;letter-spacing:.01em}
-.facts .st{color:var(--acc2);letter-spacing:1px}
-.hero .pic{position:relative;z-index:1;height:min(72svh,720px);aspect-ratio:4/5;max-width:100%;justify-self:end}
-.hero .pic .media{position:absolute;inset:0;border-radius:26px}
-.hero .pic .media img{transform:scale(1.15)}
-.hero .badge{position:absolute;left:-34px;bottom:44px;z-index:2;display:flex;align-items:center;gap:14px;background:rgba(24,18,16,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:18px;padding:14px 18px 14px 14px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
-.hero .badge img{width:58px;height:58px;border-radius:12px;object-fit:cover}
-.hero .badge b{display:block;font:800 17px/1.1 var(--disp);font-stretch:85%;text-transform:uppercase}
-.hero .badge span{font-size:12.5px;color:var(--mute)}
-@media(max-width:900px){
- .hero{grid-template-columns:1fr;padding-top:100px;gap:36px}
- .hero .pic{height:auto;width:100%;aspect-ratio:4/4.6;justify-self:stretch}
- .hero .badge{left:14px;bottom:14px}
-}
+.hero .tip{position:absolute;right:max(4.5vw,20px);bottom:clamp(36px,8vh,80px);z-index:2;font-size:13px;font-weight:700;color:#d8c7b6;display:flex;align-items:center;gap:10px;pointer-events:none;text-shadow:0 2px 12px #000}
+.hero .tip i{width:9px;height:9px;border-radius:50%;background:var(--acc2);box-shadow:0 0 12px 3px rgba(242,154,74,.7);animation:emb 1.6s ease-in-out infinite alternate}
+@keyframes emb{to{opacity:.4;transform:scale(.7)}}
+@media(max-width:700px){.hero .tip{display:none}.hero .copy{padding-bottom:40px}}
 </style>
 <section class="hero" id="top">
-  <div class="glow"></div>
+  <img class="fallback" src="img/hero.jpg" alt="Döner im Brot vor dem Restaurant Amor's Kebab in Heyrothsberge">
+  <canvas id="glut" aria-hidden="true"></canvas>
+  <div class="shade"></div>
   <div class="copy">
     <p class="slogan neon">Liebe auf den ersten Biss</p>
     <h1><span class="ln"><span>Döner</span></span><span class="ln"><span>mit Liebe.</span></span></h1>
     <p class="lead">Frisch vom Spieß, mit Grillgemüse und hausgemachten Soßen. Direkt an der B1 in Heyrothsberge.</p>
     <div class="ctas"><a class="btn acc" href="#karte">Speisekarte ansehen</a><a class="btn" href="#besuch">Anfahrt</a></div>
   </div>
-  <div class="pic">
-    <div class="media" id="heroMedia"><img src="img/hero.jpg" alt="Döner im Brot vor dem Restaurant Amor's Kebab in Heyrothsberge" fetchpriority="high"></div>
-  </div>
+  <p class="tip"><i></i>Fahr mit der Maus über die Glut</p>
 </section>
 
 <!-- ============ INTRO ============ -->
 <style>
-.intro{padding:clamp(100px,14vw,180px) 0 clamp(80px,10vw,140px)}
+.intro{padding:clamp(64px,7vw,100px) 0 clamp(56px,6vw,90px)}
 .intro .big{font:700 clamp(30px,3.9vw,58px)/1.12 var(--disp);font-stretch:88%;letter-spacing:-.01em;max-width:1120px;margin:0}
 .intro .big .w{color:rgba(243,234,223,.16);transition:color .25s}
 .intro .big .w.on{color:var(--ink)}
-.duo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2.4vw,32px);margin-top:clamp(60px,8vw,110px)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,2vw,24px);margin-top:clamp(36px,5vw,64px)}
 .duo .media{aspect-ratio:4/5}
 .cap{position:absolute;left:18px;bottom:16px;z-index:2;font-size:13px;font-weight:700;background:rgba(16,12,11,.6);backdrop-filter:blur(8px);padding:7px 12px;border-radius:99px}
-.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,48px);margin-top:clamp(60px,7vw,100px);border-top:1px solid var(--line);padding-top:36px}
+.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,48px);margin-top:clamp(36px,5vw,64px);border-top:1px solid var(--line);padding-top:30px}
 .pillars h3{font-size:clamp(26px,2.4vw,34px);margin-bottom:10px}
 .pillars p{margin:0;color:var(--mute);font-size:15.5px;max-width:360px}
 .pillars span{display:block;font:700 13px var(--body);color:var(--acc2);margin-bottom:14px}
@@ -161,41 +154,31 @@ h2{font-size:clamp(44px,6.2vw,96px)}
   </div>
 </section>
 
-<!-- ============ DREHTELLER (3D) ============ -->
+<!-- ============ SIGNATURE (Raster) ============ -->
 <style>
-.turn{position:relative;background:radial-gradient(70% 55% at 50% 46%,#22160f 0%,var(--bg) 72%)}
-.turn .stage{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:70px}
-.turn .head{text-align:center;margin-bottom:clamp(10px,2.5vh,26px)}
-.turn .head .eyebrow{margin-bottom:8px}
-.turn .head h2{font-size:clamp(34px,4vw,60px)}
-.view{position:relative;width:100%;height:var(--h);perspective:1100px;perspective-origin:50% 10%}
-.carousel{position:absolute;left:50%;top:0;width:0;height:100%;transform-style:preserve-3d;will-change:transform}
-.plate2{position:absolute;top:0;border-radius:18px;overflow:hidden;background:#1d1512;-webkit-box-reflect:below 10px linear-gradient(transparent 72%,rgba(255,255,255,.16))}
-.plate2 img{width:100%;height:100%;object-fit:cover;display:block}
-.plate2 i{position:absolute;inset:0;background:#0b0807;pointer-events:none}
-.floor{position:absolute;left:50%;bottom:-6vh;width:min(110vw,1300px);height:22vh;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(224,96,47,.18),transparent);pointer-events:none}
-.label{position:relative;text-align:center;margin-top:clamp(28px,5vh,54px);min-height:120px}
-.label .nm{display:block;overflow:hidden;font:800 clamp(40px,5.6vw,88px)/1 var(--disp);font-stretch:74%;text-transform:uppercase;white-space:nowrap;padding:.06em 0}
-.label .nm span{display:inline-block}
-.label .row2{display:flex;justify-content:center;align-items:baseline;gap:16px;margin-top:10px;font-size:15px;color:var(--mute)}
-.label .row2 b{font:800 22px/1 var(--disp);font-stretch:85%;color:var(--acc2)}
-.dots{position:absolute;right:max(4.5vw,20px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px}
-.dots i{width:6px;height:6px;border-radius:50%;background:rgba(243,234,223,.22);transition:background .3s,transform .3s}
-.dots i.on{background:var(--acc2);transform:scale(1.5)}
-@media(max-width:700px){.label .row2 em{display:none}.dots{display:none}.turn .stage{padding-top:60px}}
+.sig{padding:clamp(64px,7vw,104px) 0;background:var(--bg2)}
+.sig .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:clamp(28px,3vw,44px)}
+.sig .head p{margin:0;color:var(--mute);max-width:360px}
+.sgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.4vw,20px)}
+.sd .media{aspect-ratio:4/5;border-radius:18px}
+.sd .media img{transition:transform 1s var(--ease)}
+.sd:hover .media img{transform:scale(1.06)}
+.sd .meta{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin-top:12px}
+.sd h3{font-size:clamp(20px,1.6vw,24px)}
+.sd .pr{font:800 18px/1 var(--disp);font-stretch:85%;color:var(--acc2);white-space:nowrap}
+.sd p{margin:4px 0 0;font-size:14px;color:var(--mute)}
+@media(max-width:900px){.sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.sd p{display:none}}
 </style>
-<section class="turn" id="gerichte" aria-label="Unsere Lieblingsgerichte">
-  <div class="stage">
-    <div class="head"><p class="eyebrow">Unsere Lieblinge</p><h2>Signature-Gerichte</h2></div>
-    <div class="view" id="view"><div class="floor"></div><div class="carousel" id="car"></div></div>
-    <div class="label" aria-live="polite"><span class="nm" id="nm"></span><div class="row2"><b id="pr"></b><em id="ds" style="font-style:normal"></em></div></div>
-    <div class="dots" id="dots"></div>
+<section class="sig" id="gerichte">
+  <div class="wrap">
+    <div class="head"><div><p class="eyebrow">Unsere Lieblinge</p><h2><span class="ln"><span>Signature-Gerichte</span></span></h2></div><p>Die Gerichte, die am häufigsten bestellt werden. Alle Fotos stammen von Gästen.</p></div>
+    <div class="sgrid" id="sgrid"></div>
   </div>
 </section>
 
 <!-- ============ MENU ============ -->
 <style>
-.menu{padding:clamp(100px,12vw,160px) 0}
+.menu{padding:clamp(64px,7vw,104px) 0}
 .menu .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.7fr);gap:40px;align-items:end;margin-bottom:40px}
 .menu .top p{margin:0;color:var(--mute)}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin-bottom:10px;position:sticky;top:78px;z-index:5;background:var(--bg);padding-top:10px}
@@ -236,7 +219,7 @@ h2{font-size:clamp(44px,6.2vw,96px)}
 
 <!-- ============ STEAK ============ -->
 <style>
-.steak{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden;padding:120px 0}
+.steak{position:relative;min-height:86svh;display:flex;align-items:center;overflow:hidden;padding:clamp(64px,7vw,104px) 0}
 .steak .bg{position:absolute;top:-10%;bottom:-10%;right:0;left:42%;z-index:0}
 .steak .bg img{width:100%;height:100%;object-fit:cover}
 .steak::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,var(--bg) 0%,var(--bg) 42%,rgba(16,12,11,.55) 52%,rgba(16,12,11,0) 72%)}
@@ -271,7 +254,7 @@ h2{font-size:clamp(44px,6.2vw,96px)}
 
 <!-- ============ CATERING ============ -->
 <style>
-.cat{padding:clamp(100px,12vw,160px) 0;background:var(--ink);color:#1b1310}
+.cat{padding:clamp(64px,7vw,104px) 0;background:var(--ink);color:#1b1310}
 .cat .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,6vw,90px);align-items:center}
 .cat .eyebrow{color:#b84a20}
 .cat .lead{font-size:18px;color:#4a3b33;margin:24px 0 32px;max-width:520px}
@@ -315,7 +298,7 @@ h2{font-size:clamp(44px,6.2vw,96px)}
 
 <!-- ============ STORY ============ -->
 <style>
-.story{padding:clamp(100px,12vw,170px) 0}
+.story{padding:clamp(64px,7vw,104px) 0}
 .story .grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(30px,6vw,90px);align-items:center}
 .compare{position:relative;aspect-ratio:4/3;border-radius:22px;overflow:hidden;user-select:none;touch-action:pan-y;background:#221a17}
 .compare img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -327,7 +310,7 @@ h2{font-size:clamp(44px,6.2vw,96px)}
 .story .lead{font-size:18px;color:#e2d6c8;margin:26px 0 0}
 .quote{margin:36px 0 0;padding-left:22px;border-left:2px solid var(--acc);font:700 clamp(22px,2.2vw,30px)/1.25 var(--disp);font-stretch:88%;text-transform:uppercase}
 .quote cite{display:block;margin-top:12px;font:600 13px/1.4 var(--body);text-transform:none;color:var(--mute);font-style:normal}
-.tl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px;margin-top:clamp(60px,8vw,100px);border-top:1px solid var(--line);padding-top:30px}
+.tl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px;margin-top:clamp(36px,5vw,64px);border-top:1px solid var(--line);padding-top:30px}
 .tl b{display:block;font:800 26px/1 var(--disp);font-stretch:85%;color:var(--acc2);margin-bottom:10px}
 .tl p{margin:0;font-size:14.5px;color:var(--mute)}
 @media(max-width:900px){.story .grid{grid-template-columns:1fr}.tl{grid-template-columns:1fr 1fr}}
@@ -361,7 +344,7 @@ h2{font-size:clamp(44px,6.2vw,96px)}
 
 <!-- ============ REVIEWS ============ -->
 <style>
-.rev{padding:clamp(100px,12vw,160px) 0;background:var(--bg2)}
+.rev{padding:clamp(64px,7vw,104px) 0;background:var(--bg2)}
 .rev .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:28px;margin-bottom:clamp(36px,4vw,56px)}
 .rev h2{font-size:clamp(40px,4.6vw,72px)}
 .gbox{display:flex;align-items:center;gap:18px;padding:16px 22px;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.02);text-decoration:none;transition:border-color .3s,background .3s}
@@ -394,7 +377,7 @@ h2{font-size:clamp(44px,6.2vw,96px)}
 
 <!-- ============ VISIT ============ -->
 <style>
-.visit{padding:clamp(100px,12vw,160px) 0 clamp(80px,9vw,120px)}
+.visit{padding:clamp(64px,7vw,104px) 0 clamp(56px,6vw,90px)}
 .visit .grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(30px,5vw,70px);align-items:stretch}
 .addr{font:800 clamp(28px,2.8vw,40px)/1.05 var(--disp);font-stretch:85%;text-transform:uppercase;margin:26px 0 8px}
 .visit .sub{color:var(--mute);margin:0 0 26px}
@@ -435,7 +418,7 @@ h2{font-size:clamp(44px,6.2vw,96px)}
 
 <!-- ============ FOOTER ============ -->
 <style>
-.foot{padding:clamp(70px,9vw,120px) 0 36px;border-top:1px solid var(--line);overflow:hidden}
+.foot{padding:clamp(50px,6vw,80px) 0 30px;border-top:1px solid var(--line);overflow:hidden}
 .foot .sign{font:400 clamp(64px,13vw,200px)/1 var(--script);margin:0;text-align:center;color:#3b2622;transition:color .6s,text-shadow .6s}
 .foot .sign.lit{color:#ffe9ee;text-shadow:0 0 4px #fff,0 0 14px var(--neon),0 0 36px var(--neon),0 0 80px rgba(255,61,94,.5)}
 .foot .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 30px;margin-top:60px;padding-top:22px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
@@ -541,35 +524,87 @@ paint();setInterval(paint,60000);
 $("#hours").innerHTML=HOURS.map((h,i)=>`<tr class="${i===dow?"today":""}"><td>${h[0]}${i===dow?" (heute)":""}</td><td>${h[1]}:00 – ${h[2]}:00 Uhr</td></tr>`).join("");
 
 /* Signature */
-/* ---------- 3D-Drehteller ---------- */
-const TD=DISHES.slice(0,8),NT=TD.length,STEP=360/NT;
-const car=$("#car"),view=$("#view"),turn=$(".turn");let TR=0,plates=[];
-turn.style.height=(NT*60+60)+"vh";
-$("#dots").innerHTML=TD.map(()=>"<i></i>").join("");
-function buildTurn(){
- const vw=innerWidth,vh=innerHeight,small=vw<700;
- const h=small?Math.min(vh*.42,vw*1.05):Math.min(vh*.46,520),w=h*.78;
- TR=w/(2*Math.tan(Math.PI/NT))*1.18;
- view.style.setProperty("--h",h+"px");
- car.innerHTML=TD.map((d,i)=>`<div class="plate2" style="width:${w}px;height:${h}px;left:${-w/2}px;transform:rotateY(${i*STEP}deg) translateZ(${TR}px)"><img src="img/${d[0]}.jpg" alt="${esc(d[1])}"><i></i></div>`).join("");
- plates=$$("#car i");
-}
-buildTurn();
-let tRot=0,tTarget=0,tilt=0,tiltT=0,cur2=-1,tOn=false;
-new IntersectionObserver(e=>{tOn=e[0].isIntersecting},{rootMargin:"100px"}).observe(turn);
-view.addEventListener("pointermove",e=>{tiltT=((e.clientX/innerWidth)-.5)*10});view.addEventListener("pointerleave",()=>tiltT=0);
-function setLabel(i){const d=TD[i],nm=$("#nm");
- nm.innerHTML=[...d[1]].map(c=>`<span>${c===" "?"&nbsp;":esc(c)}</span>`).join("");$("#pr").textContent=d[2];$("#ds").textContent=d[3];
- $$("#dots i").forEach((x,k)=>x.classList.toggle("on",k===i));
- if(window.gsap&&!RM)gsap.fromTo("#nm span",{yPercent:110},{yPercent:0,duration:.7,ease:"power4.out",stagger:.025})}
-function turnFrame(){
- if(tOn){tRot+=(tTarget-tRot)*.085;tilt+=(tiltT-tilt)*.06;
-  car.style.transform=`translateZ(${-TR}px) rotateX(-7deg) rotateY(${-tRot+tilt}deg)`;
-  plates.forEach((p,i)=>{let a=((i*STEP-tRot)%360+540)%360-180;const f=Math.cos(a*Math.PI/180);p.style.opacity=(f>.985?0:f<0?.82+(-f)*.1:Math.min(.8,(1-f)*1.1)).toFixed(3)});
-  const idx=((Math.round(tRot/STEP)%NT)+NT)%NT;if(idx!==cur2){cur2=idx;setLabel(idx)}}
- requestAnimationFrame(turnFrame)}
-requestAnimationFrame(turnFrame);
-let rsz;addEventListener("resize",()=>{clearTimeout(rsz);rsz=setTimeout(buildTurn,200)});
+/* ---------- Signature-Raster ---------- */
+$("#sgrid").innerHTML=DISHES.slice(0,8).map(d=>`<article class="sd"><div class="media"><img src="img/${d[0]}.jpg" alt="${esc(d[1])}" loading="lazy"></div><div class="meta"><h3>${esc(d[1])}</h3><span class="pr">${esc(d[2])}</span></div><p>${esc(d[3])}</p></article>`).join("");
+
+/* ---------- Glut-Shader im Startbereich ---------- */
+const GL={grow:0,scroll:0};
+(function(){
+ const cv=$("#glut"),hero=$(".hero");const gl=cv.getContext("webgl",{premultipliedAlpha:false,antialias:false});
+ if(!gl){hero.classList.add("nogl");return}
+ const VS="attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}";
+ const FS=`precision highp float;
+uniform sampler2D uImg,uHeat;uniform vec2 uRes,uImgS;uniform float uT,uGrow,uMob;
+float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return v;}
+float dot2(vec2 v){return dot(v,v);}
+float sdHeart(vec2 p){p.x=abs(p.x);if(p.y+p.x>1.)return sqrt(dot2(p-vec2(.25,.75)))-sqrt(2.)/4.;return sqrt(min(dot2(p-vec2(0.,1.)),dot2(p-.5*max(p.x+p.y,0.))))*sign(p.x-p.y);}
+void main(){
+ vec2 fc=gl_FragCoord.xy,uv=fc/uRes;float asp=uRes.x/uRes.y;
+ vec2 c=uMob>.5?vec2(.5,.62):vec2(.66,.5);
+ float sc=uMob>.5?.4:.62;
+ vec2 hp=vec2((uv.x-c.x)*asp,uv.y-c.y)/sc+vec2(0.,.5);
+ float d=sdHeart(hp);
+ float heat=texture2D(uHeat,vec2(uv.x,1.-uv.y)).r;
+ float nz=fbm(uv*vec2(asp,1.)*5.+vec2(0.,-uT*.06));
+ float f=(uGrow-1.)-d*1.5+heat*1.3+(nz-.5)*.55;
+ // Bild als cover
+ float ia=uImgS.x/uImgS.y;vec2 iuv=uv;
+ if(asp>ia){iuv.y=(uv.y-.5)*ia/asp+.5;}else{iuv.x=(uv.x-.5)*asp/ia+.5;}
+ iuv.y=1.-iuv.y;if(asp>ia){float hh=.5*ia/asp;iuv.y=iuv.y-.5+clamp(.68,hh,1.-hh);iuv.x-=uMob>.5?0.:.27;}
+ float edge=1.-smoothstep(0.,.35,f);
+ iuv+=vec2(n(uv*30.+uT*.5)-.5,n(uv*30.-uT*.4)-.5)*.006*edge;
+ vec3 img=texture2D(uImg,clamp(iuv,0.,1.)).rgb;img*=step(0.,iuv.x)*step(iuv.x,1.);
+ // verkohlte Oberfläche
+ float g=fbm(uv*vec2(asp,1.)*14.);
+ vec3 charc=mix(vec3(.035,.025,.022),vec3(.09,.06,.05),g);
+ float sp=step(.985,h(floor(fc/3.)+floor(uT*3.)))*smoothstep(-.35,0.,f);
+ charc+=vec3(1.,.45,.1)*sp*.6;
+ float rev=smoothstep(.02,.12,f);
+ vec3 col=mix(charc,img*1.02,rev);
+ float band=smoothstep(-.10,0.,f)*(1.-smoothstep(.0,.09,f));
+ float fl=.7+.3*n(uv*12.+uT*.8);
+ vec3 glow=mix(vec3(.9,.18,.02),vec3(1.,.78,.32),smoothstep(.3,.9,band*fl));
+ col+=glow*band*1.3*fl;
+ col+=vec3(1.,.35,.05)*smoothstep(-.3,0.,f)*(1.-rev)*.12;
+ col*=1.-.35*length((uv-.5)*vec2(1.,.8));
+ gl_FragColor=vec4(col,1.);
+}`;
+ function sh(t,src){const s=gl.createShader(t);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)){console.warn(gl.getShaderInfoLog(s));return null}return s}
+ const pr=gl.createProgram(),v=sh(gl.VERTEX_SHADER,VS),fsh=sh(gl.FRAGMENT_SHADER,FS);if(!v||!fsh){hero.classList.add("nogl");return}
+ gl.attachShader(pr,v);gl.attachShader(pr,fsh);gl.linkProgram(pr);gl.useProgram(pr);
+ const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+ const loc=gl.getAttribLocation(pr,"p");gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+ const U=k=>gl.getUniformLocation(pr,k);
+ function tex(unit){const t=gl.createTexture();gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,t);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);return t}
+ const tImg=tex(0),tHeat=tex(1);
+ gl.uniform1i(U("uImg"),0);gl.uniform1i(U("uHeat"),1);
+ gl.activeTexture(gl.TEXTURE0);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([20,14,12,255]));
+ const im=new Image();im.onload=()=>{gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tImg);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);gl.uniform2f(U("uImgS"),im.width,im.height);ready=true};im.src="img/hero.jpg";
+ let ready=false;gl.uniform2f(U("uImgS"),1179,1492);
+ // Hitzekarte
+ const HC=document.createElement("canvas"),hx=HC.getContext("2d");
+ function size(){const dpr=Math.min(devicePixelRatio||1,1.5);cv.width=hero.clientWidth*dpr;cv.height=hero.clientHeight*dpr;gl.viewport(0,0,cv.width,cv.height);gl.uniform2f(U("uRes"),cv.width,cv.height);gl.uniform1f(U("uMob"),hero.clientWidth<700?1:0);HC.width=256;HC.height=Math.round(256*hero.clientHeight/hero.clientWidth);hx.fillStyle="#000";hx.fillRect(0,0,HC.width,HC.height)}
+ size();addEventListener("resize",size);
+ let lx=null,ly=null;
+ function paint(x,y){const r=hero.getBoundingClientRect(),px=(x-r.left)/r.width*HC.width,py=(y-r.top)/r.height*HC.height;
+  const steps=lx==null?1:Math.max(1,Math.ceil(Math.hypot(px-lx,py-ly)/3));
+  for(let i=1;i<=steps;i++){const qx=lx==null?px:lx+(px-lx)*i/steps,qy=ly==null?py:ly+(py-ly)*i/steps;const g=hx.createRadialGradient(qx,qy,0,qx,qy,HC.width*.06);g.addColorStop(0,"rgba(255,255,255,.22)");g.addColorStop(1,"rgba(255,255,255,0)");hx.fillStyle=g;hx.fillRect(qx-40,qy-40,80,80)}
+  lx=px;ly=py}
+ hero.addEventListener("pointermove",e=>paint(e.clientX,e.clientY));hero.addEventListener("pointerleave",()=>{lx=ly=null});
+ hero.addEventListener("touchmove",e=>{const t=e.touches[0];paint(t.clientX,t.clientY)},{passive:true});
+ let on=true;new IntersectionObserver(e=>{on=e[0].isIntersecting}).observe(hero);
+ const t0=performance.now();
+ function frame(now){requestAnimationFrame(frame);if(!on)return;
+  hx.globalCompositeOperation="source-over";hx.fillStyle="rgba(0,0,0,.010)";hx.fillRect(0,0,HC.width,HC.height);
+  gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,tHeat);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,HC);
+  const t=(now-t0)/1000;if(RM)GL.grow=1;
+  gl.uniform1f(U("uT"),t);gl.uniform1f(U("uGrow"),ready?GL.grow+GL.scroll:0);
+  gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
+ requestAnimationFrame(frame);
+})();
+
 
 /* Speisekarte */
 const cats=Object.keys(MENU);let cur=cats[0];
@@ -617,11 +652,11 @@ else{
   lenis.on("scroll",e=>{const n=$("#nav");n.classList.toggle("solid",e.scroll>30);n.classList.toggle("hide",e.direction===1&&e.scroll>innerHeight*.8&&!sh.classList.contains("open"))});}
  // Hero
  const h=gsap.timeline({delay:.15});
- h.fromTo("#heroMedia",{clipPath:"inset(100% 0% 0% 0% round 26px)"},{clipPath:"inset(0% 0% 0% 0% round 26px)",duration:1.5,ease:"power4.inOut"},0).to("#heroMedia img",{scale:1,duration:2.2,ease:"power3.out"},.2)
+ h.to(GL,{grow:1,duration:2.6,ease:"power2.inOut"},.3)
   .from(".hero h1 .ln>span",{yPercent:110,duration:1.2,ease:"power4.out",stagger:.1},.2)
   .from(".hero .slogan",{opacity:0,duration:.06,repeat:6,yoyo:true},.7)
   .from(".hero .lead,.hero .ctas",{y:24,opacity:0,duration:1,ease:"power3.out",stagger:.08},.6);
- gsap.to("#heroMedia img",{yPercent:8,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}});
+ gsap.to(GL,{scroll:2.2,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}});
  // Überschriften
  $$("h2").forEach(el=>gsap.from(el.querySelectorAll(".ln>span"),{yPercent:110,duration:1.1,ease:"power4.out",stagger:.08,scrollTrigger:{trigger:el,start:"top 88%"}}));
  // Haltungstext Wort für Wort
@@ -632,9 +667,7 @@ else{
   gsap.fromTo(m,{clipPath:"inset(12% 6% 12% 6% round 22px)"},{clipPath:"inset(0% 0% 0% 0% round 22px)",duration:1.4,ease:"power3.out",scrollTrigger:{trigger:m,start:"top 88%"}});
   gsap.fromTo(img,{scale:1.18,yPercent:-4},{scale:1.04,yPercent:4,ease:"none",scrollTrigger:{trigger:m,start:"top bottom",end:"bottom top",scrub:true}})});
  gsap.from(".pillars>div",{y:30,opacity:0,duration:1,stagger:.1,ease:"power3.out",scrollTrigger:{trigger:".pillars",start:"top 85%"}});
- // Drehteller: Scroll dreht, mit kurzer Pause bei jedem Gericht
- ScrollTrigger.create({trigger:".turn",start:"top top",end:"bottom bottom",onUpdate:x=>{const seg=x.progress*(NT-1),i=Math.floor(seg),f=seg-i,e=f<.3?0:f>.7?1:(t=>t*t*(3-2*t))((f-.3)/.4);tTarget=(i+e)*STEP}});
- gsap.from(".turn .head,.view",{opacity:0,y:40,duration:1.1,ease:"power3.out",stagger:.1,scrollTrigger:{trigger:".turn",start:"top 70%"}});
+ gsap.from(".sd",{y:40,opacity:0,duration:1,ease:"power3.out",stagger:.06,scrollTrigger:{trigger:"#sgrid",start:"top 85%"}});
  // Steak
  gsap.fromTo(".steak .bg",{yPercent:-6},{yPercent:6,ease:"none",scrollTrigger:{trigger:".steak",start:"top bottom",end:"bottom top",scrub:true}});
  gsap.from(".cd div",{y:20,opacity:0,stagger:.08,duration:.8,ease:"power3.out",scrollTrigger:{trigger:".cd",start:"top 85%"}});
