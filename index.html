@@ -339,17 +339,17 @@ h2{font-size:clamp(44px,6.2vw,96px)}
 .quote{margin:36px 0 0;padding-left:22px;border-left:2px solid var(--acc);font:700 clamp(22px,2.2vw,30px)/1.25 var(--disp);font-stretch:88%;text-transform:uppercase}
 .quote cite{display:block;margin-top:12px;font:600 13px/1.4 var(--body);text-transform:none;color:var(--mute);font-style:normal}
 .tl{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:clamp(40px,5vw,72px);padding-top:34px}
-.tl::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:rgba(243,234,223,.12)}
-.tlf{position:absolute;left:0;top:0;height:2px;width:calc(100% * var(--p,0));background:var(--acc);z-index:1}
-.tlf i{position:absolute;right:-8px;top:-7px;width:16px;height:16px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 5px rgba(224,96,47,.22),0 0 22px rgba(224,96,47,.7)}
+.tl::before{content:"";position:absolute;left:10px;top:-1px;width:var(--len,0px);height:2px;border-radius:2px;background:rgba(243,234,223,.1)}
+.tlf{position:absolute;left:10px;top:-1px;height:2px;width:calc(var(--len,0px) * var(--p,0));border-radius:2px;background:var(--acc);z-index:1}
+
 .tl>div{position:relative}
-.tl>div::before{content:"";position:absolute;left:0;top:-44px;width:20px;height:20px;border-radius:50%;background:var(--bg);border:2px solid rgba(243,234,223,.25);z-index:2;display:grid;place-items:center;font:800 11px/1 var(--body);color:#fff;transition:background .35s,border-color .35s,transform .35s var(--ease)}
-.tl>div.done::before{content:"✓";background:var(--acc);border-color:var(--acc);transform:scale(1.1)}
-.tl>div b,.tl>div p{transition:opacity .4s,color .4s}.tl>div:not(.done) b{color:#6f625a}.tl>div:not(.done) p{opacity:.55}
+.tl>div::before{content:"";position:absolute;left:0;top:-44px;width:20px;height:20px;border-radius:50%;background:var(--bg);border:2px solid rgba(243,234,223,.22);z-index:2;display:grid;place-items:center;font:800 11px/1 var(--body);color:#fff;transition:background .35s,border-color .35s,transform .35s var(--ease)}
+.tl>div.done::before{content:"✓";background:var(--acc);border-color:var(--acc);box-shadow:0 0 0 6px rgba(224,96,47,.14)}
+.tl>div b,.tl>div p{transition:opacity .4s,color .4s}.tl>div:not(.done) b{color:#8a7c72}.tl>div:not(.done) p{opacity:.6}
 .tl b{display:block;font:800 30px/1 var(--disp);font-stretch:80%;color:var(--ink);margin-bottom:10px}
 .tl p{margin:0;font-size:14.5px;color:var(--mute);max-width:260px}
-@media(max-width:900px){.story .grid{grid-template-columns:1fr}.tl{grid-template-columns:1fr 1fr}}
-@media(max-width:760px){.tl{grid-template-columns:1fr;gap:26px;padding:0 0 0 30px}.tl{padding-left:38px!important}.tl::before{left:9px;right:auto;top:6px;bottom:6px;width:2px;height:auto}.tlf{left:9px;top:6px;width:2px;height:calc((100% - 12px) * var(--p,0))}.tlf i{right:-7px;top:auto;bottom:-8px}.tl>div::before{left:-38px;top:2px}.tl>div{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:baseline}.tl b{margin:0;font-size:24px}.tl p{font-size:14.5px}}
+@media(max-width:900px){.story .grid{grid-template-columns:1fr}}
+@media(max-width:760px){.tl{grid-template-columns:1fr;gap:26px;padding:0 0 0 38px!important}.tl::before{left:9px;top:var(--a,0px);width:2px;height:var(--len,0px)}.tlf{left:9px;top:var(--a,0px);width:2px;height:calc(var(--len,0px) * var(--p,0))}.tl>div::before{left:-38px;top:2px}.tl>div{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:baseline}.tl b{margin:0;font-size:24px}.tl p{font-size:14.5px}}
 @media(max-width:760px){.compare .tg{top:12px;font-size:12px;padding:6px 11px}.compare .tg[style*=left]{left:12px!important}.compare .tg[style*=right]{right:12px!important}.compare .handle::after{width:40px;height:40px}.story .lead{font-size:16.5px}}
 </style>
 <section class="story" id="uns">
@@ -369,7 +369,7 @@ h2{font-size:clamp(44px,6.2vw,96px)}
         <p class="quote">„Döner mit Liebe, Essen mit Liebe, Mediterranes mit Liebe.“<cite>Das Motto der Brüder, zitiert in der Volksstimme zur Eröffnung</cite></p>
       </div>
     </div>
-    <div class="tl" id="tl"><span class="tlf" aria-hidden="true"><i></i></span>
+    <div class="tl" id="tl"><span class="tlf" aria-hidden="true"></span>
       <div><b>1992</b><p>„Das Original seit 1992“ steht auf dem roten Imbisswagen.</p></div>
       <div><b>2022</b><p>Der „Orient Imbiss“ steht an der Kreuzung an der B1.</p></div>
       <div><b>2025</b><p>Auf dem früheren Heyrothsberger Hof entsteht das Restaurant.</p></div>
@@ -807,9 +807,12 @@ else{
  gsap.from(".offer li",{y:16,opacity:0,stagger:.05,duration:.7,ease:"power3.out",scrollTrigger:{trigger:".offer",start:"top 88%"}});
  // Vorher-Nachher: einmal anstoßen
  ScrollTrigger.create({trigger:cmp,start:"top 70%",once:true,onEnter:()=>{const o={x:50};gsap.timeline().to(o,{x:22,duration:1,ease:"power2.inOut",onUpdate:()=>cmp.style.setProperty("--x",o.x+"%")}).to(o,{x:50,duration:1.2,ease:"power2.inOut",onUpdate:()=>{cmp.style.setProperty("--x",o.x+"%");$("#cmpr").value=o.x}})}});
- {const tl=$("#tl"),it=$$("#tl>div");const set=p=>{tl.style.setProperty("--p",p);const v=innerWidth<=760,sz=v?tl.offsetHeight-12:tl.offsetWidth;
-  it.forEach(d=>d.classList.toggle("done",p*sz>=(v?d.offsetTop:d.offsetLeft)-2))};set(0);
-  ScrollTrigger.create({trigger:tl,start:innerWidth<=760?"top 70%":"top 80%",end:innerWidth<=760?"bottom 55%":"top 35%",scrub:.6,onUpdate:s=>set(s.progress)});}
+ {const tl=$("#tl"),it=$$("#tl>div");let pos=[],len=0,P=0;
+  const lay=()=>{const v=innerWidth<=760;pos=it.map(d=>v?d.offsetTop+12:d.offsetLeft);len=pos[pos.length-1]-pos[0];
+   tl.style.setProperty("--a",pos[0]+"px");tl.style.setProperty("--len",len+"px");set(P)};
+  const set=p=>{P=p;tl.style.setProperty("--p",p);it.forEach((d,k)=>d.classList.toggle("done",p*len>=pos[k]-pos[0]-1))};
+  lay();addEventListener("resize",lay);
+  ScrollTrigger.create({trigger:tl,start:innerWidth<=760?"top 75%":"top 85%",end:innerWidth<=760?"bottom 60%":"top 45%",scrub:.8,onUpdate:s=>set(s.progress)});}
  // Bewertungen
  gsap.from(".mqw",{opacity:0,y:40,duration:1.1,ease:"power3.out",scrollTrigger:{trigger:".mqw",start:"top 88%"}});
  // Leuchtschild
