@@ -114,25 +114,23 @@ h2{font-size:clamp(44px,6.2vw,96px)}
 .hero canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .hero .stage3{position:relative;z-index:2;perspective:900px}
 .hero .logo{display:block;width:min(44vh,400px,74vw);height:auto;filter:drop-shadow(0 30px 60px rgba(0,0,0,.6)) drop-shadow(0 0 40px rgba(232,98,40,.25));will-change:transform;transform-style:preserve-3d}
-.hero .slogan{position:relative;z-index:2;font-size:clamp(30px,3.4vw,48px);margin:clamp(14px,2.4vh,26px) 0 0}
-.hero h1{position:relative;z-index:2;font-size:clamp(44px,6vw,92px);line-height:.92;margin-top:6px}
+.hero .slogan{position:relative;z-index:2;font-size:clamp(56px,6.4vw,104px);line-height:1.15;text-transform:none;letter-spacing:0;margin:clamp(10px,2vh,22px) 0 0;padding:0 .1em}
 .hero p.lead{position:relative;z-index:2;max-width:520px;margin:16px auto 26px;font-size:clamp(16.5px,1.3vw,19px);color:#e2d6c8}
 .hero .ctas{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
 .hero .hinfo{position:relative;z-index:2;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px;margin-top:22px;font-size:13.5px;font-weight:600;color:#cbbcad}
 .hinfo a{text-decoration:none}.hinfo a:hover{color:var(--ink)}.hinfo b{color:var(--acc2)}
 .hinfo span{display:inline-flex;align-items:center;gap:7px}.hinfo i{width:7px;height:7px;border-radius:50%;background:#6d625a}.hinfo .on i{background:#57d26b;box-shadow:0 0 0 3px rgba(87,210,107,.18)}
-@media(max-width:760px){.hero{min-height:0;padding:96px 20px 48px}.hero .logo{width:min(54vw,230px)}.hero .slogan{font-size:28px;margin-top:10px}.hero h1{font-size:clamp(36px,10.6vw,46px)}.hero p.lead{font-size:16px;margin:12px auto 22px;max-width:340px}
+@media(max-width:760px){.hero{min-height:0;padding:96px 20px 48px}.hero .logo{width:min(54vw,230px)}.hero .slogan{font-size:clamp(40px,11.5vw,50px);margin-top:12px}.hero p.lead{font-size:16px;margin:12px auto 22px;max-width:340px}
  .hero .ctas{display:grid;grid-template-columns:1.4fr 1fr;width:100%;max-width:360px;gap:10px}.hero .ctas .btn{padding:0 14px}
  .hero .hinfo{gap:6px 16px;font-size:13px;max-width:340px}}
-@media(max-height:760px) and (min-width:900px){.hero .logo{width:min(38vh,330px)}.hero h1{font-size:clamp(40px,5vw,72px)}}
+@media(max-height:760px) and (min-width:900px){.hero .logo{width:min(38vh,330px)}.hero .slogan{font-size:clamp(52px,5.6vw,84px)}}
 </style>
 <section class="hero" id="top">
   <div class="glow"></div>
   <canvas id="embers" aria-hidden="true"></canvas>
   <div class="stage3"><img class="logo" id="heroLogo" src="img/logo.webp" alt="Logo von Amor's Kebab: ein Herz aus Dönerfleisch mit Flamme am Spieß, Est. 1992" width="760" height="736" fetchpriority="high"></div>
-  <p class="slogan nsign" id="slogan">Liebe auf den ersten Biss</p>
-  <h1><span class="ln"><span>Frisch vom Spieß.</span></span></h1>
-  <p class="lead">Döner mit Grillgemüse und hausgemachten Soßen. Direkt an der B1 in Heyrothsberge, wenige Minuten von Magdeburg.</p>
+  <h1 class="slogan nsign" id="slogan">Liebe auf den ersten Biss</h1>
+  <p class="lead">Döner mit Grillgemüse und hausgemachten Soßen. Direkt an der B1 in Heyrothsberge.</p>
   <div class="ctas"><a class="btn acc" href="#karte">Speisekarte ansehen</a><a class="btn" href="tel:+4915206768998">Anrufen</a></div>
   <div class="hinfo"><a href="#stimmen"><b>★ 4,9</b> Google</a><span id="hstat"><i></i>Täglich bis 21 Uhr</span><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Amor%27s+Kebab+K%C3%B6nigsborner+Str.+1+39175+Biederitz" target="_blank" rel="noopener"><span class="dsk">Königsborner Str. 1</span><span class="mob">Route</span> ↗</a></div>
 </section>
@@ -787,8 +785,7 @@ else{
  // Hero
  const h=gsap.timeline({delay:.15});
  h.from("#heroLogo",{scale:.6,opacity:0,y:30,duration:1.6,ease:"expo.out"},0).from(".hero .glow",{opacity:0,duration:2},0)
-  .from(".hero h1 .ln>span",{yPercent:110,duration:1.2,ease:"power4.out",stagger:.1},.2)
-  .add(()=>flick($("#slogan")),.9)
+  .add(()=>flick($("#slogan")),.6)
   .from(".hero .lead,.hero .ctas",{y:24,opacity:0,duration:1,ease:"power3.out",stagger:.08},.6);
  gsap.to(".hero .stage3",{yPercent:-18,opacity:.2,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}});
  // Überschriften
